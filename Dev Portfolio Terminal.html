@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Dev Portfolio Terminal</title>
-<meta name="claude:search" content="Developer portfolio landing page for a Python backend developer. A navbar sits above a hero styled as a terminal window running a text-based interface, with a photo frame, headline, tech stack chips, two buttons and links to GitHub, Gmail and Codewars, followed by a footer. Dark navy, black and amber palette. Similar to a hacker-style or TUI personal site.">
+<meta name="claude:search" content="Developer portfolio page for a Python backend developer. A navbar, a hero styled as a terminal window with photo, headline, tech stack, buttons and profile links, then a projects section styled like a PyCharm window in its dark theme: scrollable project tabs, a file sidebar and a code editor showing each project's readme.md and technologies.md. An About section follows: the navy background dissolves into black in pixels on scroll, with a duotone portrait, bio, tech lists and a CV link. Dark navy, black, amber; hacker-style.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
   /* Layout: top navbar, then one terminal window (title bar, TUI body with photo + profile panes, links row, status bar), then footer. */
   :root {
@@ -24,13 +24,17 @@
     font-family: var(--mono);
     font-size: 15px;
     line-height: 1.6;
+    /* padding-left: max(16px, env(safe-area-inset-left, 0px)); */
+    /* padding-right: max(16px, env(safe-area-inset-right, 0px)); */
+    padding-block: 0;
+  }
+  section {
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
-    padding-block: 0;
   }
   a { color: inherit; text-decoration: none; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-  .wrap { max-width: 1040px; margin: 0 auto; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
 
   /* Navbar */
   .nav { border-bottom: 1px solid var(--line); }
@@ -39,12 +43,12 @@
   .brand span { color: var(--amber); }
   .nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
   .nav ul a { display: block; padding: 0.3rem 0.75rem; color: var(--paper); border: 1px solid transparent; }
-  .nav ul a::before { content: "./"; color: var(--dim); }
+  .nav ul a::before { content: ""; color: var(--dim); }
   .nav ul a:hover { color: var(--black); background: var(--amber); }
   .nav ul a:hover::before { color: var(--black); }
 
   /* Hero */
-  .hero { padding-block: 2.5rem 3rem; }
+  .hero { padding-block: 2.5rem 6rem; }
   .win { background: var(--black); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
   .titlebar { display: flex; align-items: center; gap: 0.5rem; background: var(--paper); color: var(--black); padding: 0.55rem 0.9rem; font-size: 0.8rem; }
   .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
@@ -59,7 +63,10 @@
 
   .box { position: relative; border: 1px solid var(--line); padding: 1.4rem 1.25rem 1.25rem; min-width: 0; }
   .box > .tag { position: absolute; top: -0.8em; left: 0.9rem; background: var(--black); padding: 0 0.5ch; color: var(--amber); font-size: 0.8rem; }
-  .photo { width: 100%; aspect-ratio: 1 / 1; display: block; object-fit: cover; background: var(--navy); border: 1px solid var(--line); }
+  .pixel-image { position: relative; overflow: hidden; }
+  .pixel-image > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pixel-image > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+  .photo-pixel { width: 100%; aspect-ratio: 1 / 1; background: var(--navy); border: 1px solid var(--line); }
 
   h1 { margin: 0 0 0.75rem; color: var(--white); font-size: clamp(1.6rem, 4.4vw, 2.5rem); line-height: 1.18; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
   .cursor { display: inline-block; width: 0.6ch; height: 1em; margin-left: 0.2ch; background: var(--amber); vertical-align: -0.12em; animation: blink 1.1s steps(1) infinite; }
@@ -95,7 +102,7 @@
   .status .pos { color: var(--dim); white-space: nowrap; }
 
   /* Footer */
-  .foot { border-top: 1px solid var(--line); }
+  .foot { border-top: 1px solid var(--line); background: var(--black); }
   .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 1.5rem 2rem; font-size: 0.85rem; color: var(--dim); }
   .foot nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   .foot a:hover { color: var(--amber); }
@@ -107,6 +114,186 @@
     .tui { padding: 1.1rem; }
   }
   @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  /* Projects: PyCharm (New UI, dark) window. Main toolbar, scrollable project tabs, tool stripe, Project tree, editor with file tabs, status bar. */
+  :root {
+    --pc-bg: #000000;
+    --pc-panel: #000000;
+    --pc-border: #393b40;
+    --pc-text: #dfe1e5;
+    --pc-dim: #868a91;
+    --pc-sel: #2e436e;
+    --pc-blue: #3574f0;
+    --pc-gut: #4b5059;
+    --pc-caret: #26282e;
+    --pc-kw: #cf8e6d;
+    --pc-str: #6aab73;
+    --pc-link: #548af7;
+    --pc-code: #bcbec4;
+    --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ico-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 4A1.5 1.5 0 0 1 3 2.5h3l1.5 1.5H13A1.5 1.5 0 0 1 14.5 5.5v6A1.5 1.5 0 0 1 13 13H3a1.5 1.5 0 0 1-1.5-1.5z' fill='%238a98a8'/%3E%3C/svg%3E");
+    --ico-md: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='3.5' width='13' height='9' rx='1.5' fill='none' stroke='%23868a91'/%3E%3Cpath d='M4 10V6l1.8 2.2L7.6 6v4M11 6v4m-1.6-1.6L11 10l1.6-1.6' fill='none' stroke='%23868a91' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --ico-branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23868a91' stroke-width='1.3'%3E%3Ccircle cx='4.5' cy='3.5' r='1.5'/%3E%3Ccircle cx='4.5' cy='12.5' r='1.5'/%3E%3Ccircle cx='11.5' cy='6' r='1.5'/%3E%3Cpath d='M4.5 5v6M11.5 7.5c0 2.5-7 1.5-7 3.5'/%3E%3C/svg%3E");
+  }
+  .projects { padding-block: 4rem 3.5rem ; scroll-margin-top: 1rem; }
+  .sec-title { margin: 0 0 1rem; font-size: 2rem; font-weight: 500; color: var(--paper); }
+
+  .ide { font-family: var(--ui); font-size: 13px; line-height: 1.4; color: var(--pc-text); background: var(--pc-bg); border: 1px solid var(--pc-border); overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+  .ide button { font-family: inherit; }
+  .ide :focus-visible { outline: 2px solid var(--pc-blue); outline-offset: -2px; }
+
+  /* Main toolbar */
+  .pc-toolbar { display: flex; align-items: center; gap: 0.75rem; height: 42px; padding: 0 14px; background: var(--pc-panel); border-bottom: 1px solid var(--pc-border); }
+  .lights { display: flex; gap: 8px; margin-right: 6px; }
+  .l { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .l.r { background: #ff5f57; }
+  .l.y { background: #febc2e; }
+  .l.g { background: #28c840; }
+  .pc-proj { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; border-radius: 6px; font-weight: 500; }
+  .pc-proj #pj-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; background: var(--amber); color: var(--black); font-size: 10px; font-weight: 700; letter-spacing: 0.02em; }
+  .chev { color: var(--pc-dim); font-size: 10px; }
+  .pc-branch { display: flex; align-items: center; gap: 6px; padding: 4px 8px; color: var(--pc-dim); }
+  .pc-branch::before { content: ""; width: 14px; height: 14px; background: var(--ico-branch) center / 14px no-repeat; }
+
+  /* Project tabs (scrollable) */
+  .ptabs { display: flex; align-items: stretch; background: var(--pc-panel); border-bottom: 1px solid var(--pc-border); }
+  .ptabs-scroll { display: flex; flex: 1; min-width: 0; position: relative; overflow-x: auto; scrollbar-width: none; }
+  .ptab { flex: none; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; font-size: 13px; color: var(--pc-dim); background: none; border: 0; border-right: 1px solid var(--pc-border); white-space: nowrap; cursor: pointer; }
+  .ptab::before { content: ""; width: 16px; height: 16px; background: var(--ico-folder) center / 16px no-repeat; }
+  .ptab:hover { color: var(--pc-text); background: rgba(255, 255, 255, 0.04); }
+  .ptab[aria-selected="true"] { color: var(--pc-text); background: var(--pc-bg); box-shadow: inset 0 -3px 0 var(--pc-blue); }
+  .parrow { flex: none; width: 34px; font-size: 18px; line-height: 1; color: var(--pc-dim); background: var(--pc-panel); border: 0; border-left: 1px solid var(--pc-border); cursor: pointer; }
+  .parrow:first-child { border-left: 0; border-right: 1px solid var(--pc-border); }
+  .parrow:hover:not(:disabled) { color: var(--pc-text); background: rgba(255, 255, 255, 0.08); }
+  .parrow:disabled { opacity: 0.3; cursor: default; }
+
+  /* Top bar: project tabs live in the main toolbar */
+  .pc-toolbar { align-items: stretch; gap: 0; height: 46px; padding: 0 0 0 14px; }
+  .lights { align-self: center; margin-right: 12px; }
+  .pc-branch { align-self: center; padding: 4px 14px; }
+  .ptab { height: auto; gap: 9px; }
+  .ptab::before { content: none; }
+  #p-prev { border-left: 0; border-right: 1px solid var(--pc-border); }
+  #p-next { border-left: 1px solid var(--pc-border); }
+  .pic { flex: none; width: 20px; height: 20px; display: grid; place-items: center; overflow: hidden; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
+  .pic.sm { width: 16px; height: 16px; font-size: 8px; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pic.emoji { font-size: 14px; font-weight: 400; background: transparent; }
+  .pic.sm.emoji { font-size: 12px; }
+
+  /* Body: tool stripe, Project tool window, editor */
+  .ide-body { display: grid; grid-template-columns: 40px 250px minmax(0, 1fr); }
+  .stripe { display: flex; flex-direction: column; align-items: center; padding-top: 8px; background: var(--pc-panel); border-right: 1px solid var(--pc-border); }
+  .tw { width: 28px; height: 28px; border-radius: 6px; background: rgba(255, 255, 255, 0.1) var(--ico-folder) center / 16px no-repeat; }
+  .side { min-width: 0; background: var(--pc-panel); border-right: 1px solid var(--pc-border); padding-bottom: 10px; }
+  .side-h { display: flex; align-items: center; gap: 6px; padding: 9px 12px; font-weight: 600; }
+  .trow { display: flex; align-items: center; gap: 6px; margin: 0 6px; padding: 3px 6px; border-radius: 4px; min-width: 0; }
+  .root .cv { color: var(--pc-dim); font-size: 10px; width: 10px; text-align: center; }
+  .ico { flex: none; width: 16px; height: 16px; }
+  .ico.folder { background: var(--ico-folder) center / 16px no-repeat; }
+  .root #root-name { white-space: nowrap; }
+  .tpath { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--pc-dim); }
+  .files { padding: 0 6px; }
+  .sfile { display: flex; align-items: center; gap: 6px; width: 100%; padding: 3px 6px 3px 32px; color: var(--pc-text); background: none; border: 0; border-radius: 4px; font-size: 13px; text-align: left; cursor: pointer; }
+  .sfile .ic { flex: none; width: 16px; height: 16px; background: var(--ico-md) center / 16px no-repeat; }
+  .sfile:hover { background: rgba(255, 255, 255, 0.06); }
+  .sfile[aria-current="true"] { background: var(--pc-sel); }
+
+  .editor { min-width: 0; display: flex; flex-direction: column; }
+  .etabbar { display: flex; align-items: stretch; background: var(--pc-panel); border-bottom: 1px solid var(--pc-border); }
+  .etabs { flex: 1; min-width: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .vmodes { flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px; }
+  .vbtn { font-size: 12px; color: var(--pc-dim); background: none; border: 0; padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+  .vbtn:hover { color: var(--pc-text); }
+  .vbtn[aria-pressed="true"] { color: var(--pc-text); background: rgba(255, 255, 255, 0.1); }
+  .etab { flex: none; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; font-size: 13px; color: var(--pc-dim); background: none; border: 0; border-right: 1px solid var(--pc-border); white-space: nowrap; cursor: pointer; }
+  .etab::before { content: ""; width: 16px; height: 16px; background: var(--ico-md) center / 16px no-repeat; }
+  .etab:hover { color: var(--pc-text); }
+  .etab[aria-selected="true"] { color: var(--pc-text); background: var(--pc-bg); box-shadow: inset 0 -3px 0 var(--pc-blue); }
+
+  .code { height: clamp(340px, 80vh, 480px); overflow: auto; padding-block: 8px; background: var(--pc-bg); font-family: var(--mono); font-size: 13px; line-height: 1.65; scrollbar-width: thin; scrollbar-color: #4e5157 transparent; }
+  .code .row { display: grid; grid-template-columns: 56px minmax(0, 1fr); }
+  .code .row:first-child { background: var(--pc-caret); }
+  .code .no { text-align: right; padding-right: 16px; color: var(--pc-gut); user-select: none; font-variant-numeric: tabular-nums; }
+  .code .tx { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 16px; color: var(--pc-code); }
+  .code .h { color: var(--pc-kw); font-weight: 700; }
+  .code .mk, .code .fence { color: var(--pc-dim); }
+  .code .bul { color: var(--pc-kw); }
+  .code .q { color: var(--pc-dim); font-style: italic; }
+  .code .cs { color: var(--pc-str); background: var(--pc-panel); border-radius: 3px; }
+  .code .b { color: var(--pc-text); font-weight: 700; }
+  .code .fence, .code .fb { background: var(--pc-panel); }
+  .code .fb { color: var(--pc-code); }
+  .code a { color: var(--pc-link); text-decoration: underline; text-underline-offset: 3px; }
+  .code a:hover { color: var(--pc-text); }
+
+  /* Rendered markdown (Preview) */
+  .code.preview { padding: 22px 32px; font-family: var(--ui); font-size: 14px; line-height: 1.65; color: var(--pc-text); }
+  .preview h1, .preview h2, .preview h3 { line-height: 1.25; color: var(--white); }
+  .preview h1 { margin: 0 0 0.6em; padding-bottom: 0.3em; font-size: 1.9em; border-bottom: 1px solid var(--pc-border); }
+  .preview h2 { margin: 1.4em 0 0.5em; padding-bottom: 0.25em; font-size: 1.4em; border-bottom: 1px solid var(--pc-border); }
+  .preview h3 { margin: 1.2em 0 0.4em; font-size: 1.15em; }
+  .preview p { margin: 0 0 1em; max-width: 72ch; }
+  .preview ul, .preview ol { margin: 0 0 1em; padding-left: 1.6em; max-width: 72ch; }
+  .preview li { margin: 0.25em 0; }
+  .preview blockquote { margin: 0 0 1em; padding: 0.2em 1em; border-left: 3px solid var(--pc-border); color: var(--pc-dim); max-width: 72ch; }
+  .preview pre { margin: 0 0 1em; padding: 12px 14px; overflow-x: auto; background: var(--pc-panel); border-radius: 6px; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--pc-code); }
+  .preview :not(pre) > code { padding: 0.15em 0.4em; background: var(--pc-panel); border-radius: 4px; font-family: var(--mono); font-size: 0.9em; color: var(--pc-code); }
+  .preview strong { color: var(--white); }
+
+  /* Status bar */
+  .pc-status { display: flex; align-items: center; gap: 16px; height: 26px; padding: 0 12px; background: var(--pc-panel); border-top: 1px solid var(--pc-border); font-size: 12px; color: var(--pc-dim); }
+  .pc-status .spath { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pc-status #st-pos { white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .pc-branch { display: none; }
+    .ide-body { grid-template-columns: minmax(0, 1fr); }
+    .stripe { display: none; }
+    .side { border-right: 0; border-bottom: 1px solid var(--pc-border); }
+    .files { display: flex; flex-wrap: wrap; }
+    .sfile { width: auto; padding-left: 8px; }
+    .code .row { grid-template-columns: 44px minmax(0, 1fr); }
+    .code .no { padding-right: 10px; }
+    .pc-status #st-pos { display: none; }
+  }
+  /* About: a pixel dissolve band from navy to black, then the black About section (title, portrait left, text right). */
+  :root { --disp: var(--mono); }
+  .px-fade { position: relative; height: clamp(160px, 24vw, 280px); background: var(--black); }
+  .px-fade canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  .about { background: var(--black); color: var(--paper); padding-block: 4rem 6.5rem; }
+  .a-title { margin: 0 0 3.5rem; font-family: var(--disp); font-size: clamp(2rem, 5.2vw, 3.4rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; color: var(--white); }
+  .a-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 5rem); align-items: stretch; }
+
+  .lab { display: block; margin: 0 0 0.9rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+  .a-photo { margin: 0; min-width: 0; }
+  .ph { position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: var(--navy); }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ph.duo { background: var(--amber); }
+  .ph.duo img { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+  .meta { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; margin: 1.3rem 0 0; }
+  .meta dt { margin: 0 0 0.25rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+  .meta dd { margin: 0; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+
+  .a-copy { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
+  .a-copy h3 { margin: 0 0 1.5rem; font-family: var(--disp); font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.2; text-transform: uppercase; color: var(--white); text-wrap: balance; }
+  .a-copy p { margin: 0 0 1.1rem; max-width: 56ch; font-family: var(--mono); font-size: 0.95rem; line-height: 1.7; color: var(--dim); }
+  .a-bottom { display: grid; gap: 2.25rem; }
+  .stack-ov { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+  .stack-ov h4, .philo h4 { margin: 0 0 0.7rem; font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+  .stack-ov ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .stack-ov li { font-family: var(--mono); font-size: 0.82rem; color: var(--paper); }
+  .stack-ov li::before { content: "\25AA"; margin-right: 0.9ch; color: var(--amber); }
+  .philo blockquote { margin: 0; max-width: 52ch; font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; color: var(--dim); }
+  .cv { justify-self: start; padding-bottom: 0.2rem; font-family: var(--mono); font-size: 0.9rem; color: var(--white); border-bottom: 1px solid var(--white); }
+  .cv:hover { color: var(--amber); border-bottom-color: var(--amber); }
+
+  @media (max-width: 760px) {
+    .a-grid { grid-template-columns: minmax(0, 1fr); }
+    .a-photo { max-width: 420px; }
+    .a-title { margin-bottom: 2rem; }
+  }
 </style>
 
 <header class="nav">
@@ -115,8 +302,9 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="#home">home</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#contact">contact</a></li>
+        <li><a href="#projects">./projects</a></li>
+        <li><a href="#about">my_story.txt</a></li>
+        <li><a href="#contact">contact.text</a></li>
       </ul>
     </nav>
   </div>
@@ -137,7 +325,7 @@
           <div class="box photo-box">
             <span class="tag">photo.png</span>
             <!-- Replace src with your own photo, e.g. src="me.jpg" -->
-            <img class="photo" alt="Portrait of the developer" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%2314213d'/%3E%3Ccircle cx='100' cy='78' r='34' fill='%23e5e5e5'/%3E%3Cpath d='M36 200c0-44 28-72 64-72s64 28 64 72z' fill='%23e5e5e5'/%3E%3C/svg%3E">
+            <div class="photo-pixel pixel-image"><img alt="Portrait of the developer" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%2314213d'/%3E%3Ccircle cx='100' cy='78' r='34' fill='%23e5e5e5'/%3E%3Cpath d='M36 200c0-44 28-72 64-72s64 28 64 72z' fill='%23e5e5e5'/%3E%3C/svg%3E"></div>
           </div>
 
           <div class="box">
@@ -176,6 +364,261 @@
     </div>
   </section>
 </main>
+<!-- <div class="px-fade" id="px-fade" aria-hidden="true"><canvas id="px-canvas"></canvas></div> -->
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="about-title">$ nano my_story.txt</h2>
+
+    <div class="a-grid">
+      <figure class="a-photo">
+        <span class="lab">/ IDENTITY_PORTRAIT</span>
+        <!-- Replace src with your photo. Remove the word "duo" from the class to show it in its original colors. -->
+        <div class="ph duo pixel-image"><img alt="Portrait of the developer" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 250'%3E%3Crect width='200' height='250' fill='%2314213d'/%3E%3Ccircle cx='100' cy='98' r='40' fill='%23e5e5e5'/%3E%3Cpath d='M26 250c0-56 34-92 74-92s74 36 74 92z' fill='%23e5e5e5'/%3C/svg%3E"></div>
+        <dl class="meta">
+          <div><dt>Location</dt><dd>Your City, Country</dd></div>
+          <div><dt>Status</dt><dd>Open to work</dd></div>
+        </dl>
+      </figure>
+
+      <div class="a-copy">
+        <div>
+          <h3>Backend systems that stay fast, clear and dependable.</h3>
+          <p>I'm a Python backend developer. I design and build APIs, data models and services that keep working as traffic and features grow, with clear contracts and tests behind them.</p>
+          <p>I also build with LLMs. Retrieval, prompts and tool calls get the same treatment as any other service: logging, limits and a fallback for when something fails.</p>
+        </div>
+
+        <div class="a-bottom">
+          <div>
+            <span class="lab">/ TECH_STACK_OVERVIEW</span>
+            <div class="stack-ov">
+              <div>
+                <h4>CORE_BACKEND</h4>
+                <ul><li>Python</li><li>FastAPI</li><li>Django</li></ul>
+              </div>
+              <div>
+                <h4>DATA_AND_AI</h4>
+                <ul><li>PostgreSQL</li><li>LLMs &amp; AI</li></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="philo">
+            <h4>ENGINEERING_PRINCIPLE</h4>
+            <blockquote>"Good backend work is mostly invisible. It is simple to run, easy to change, and clear about how it fails."</blockquote>
+          </div>
+
+          <!-- Replace the address with the link to your CV -->
+          <a class="cv" href="https://your-site.com/your-cv.pdf" target="_blank" rel="noopener">Download_CV &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap projects" aria-label="Projects">
+  <h2 class="sec-title"><span class="ps">$</span>ls ~/projects</h2>
+
+  <div class="ide">
+    <div class="pc-toolbar">
+      <span class="lights" aria-hidden="true"><i class="l r"></i><i class="l y"></i><i class="l g"></i></span>
+      <button class="parrow" id="p-prev" type="button" aria-label="Scroll projects left">‹</button>
+      <div class="ptabs-scroll" id="p-tabs" role="tablist" aria-label="Projects"></div>
+      <button class="parrow" id="p-next" type="button" aria-label="Scroll projects right">›</button>
+      <span class="pc-branch">main</span>
+    </div>
+
+    <div class="ide-body">
+      <div class="stripe" aria-hidden="true"><span class="tw"></span></div>
+      <aside class="side" aria-label="Project files">
+        <div class="side-h"><span>Project</span><span class="chev" aria-hidden="true">▾</span></div>
+        <div class="trow root"><span class="cv" aria-hidden="true">▾</span><span class="pic sm" id="root-icon" aria-hidden="true"></span><span id="root-name"></span><span class="tpath" id="root-path"></span></div>
+        <div class="files" id="files"></div>
+      </aside>
+      <div class="editor">
+        <div class="etabbar">
+          <div class="etabs" id="e-tabs" role="tablist" aria-label="Open files"></div>
+          <div class="vmodes" role="group" aria-label="View mode">
+            <button class="vbtn" id="v-prev" type="button" aria-pressed="true">Preview</button>
+            <button class="vbtn" id="v-src" type="button" aria-pressed="false">Source</button>
+          </div>
+        </div>
+        <div class="code" id="code" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="pc-status">
+      <span class="spath" id="st-path"></span>
+      <span id="st-pos"></span>
+    </div>
+  </div>
+
+  <!--
+    ADD A PROJECT: copy one <article class="project"> block below, paste it at the end of this list,
+    change data-name, and edit the text of the two files (markdown). Each new project becomes a new tab.
+    Optional icon: add data-icon="AI" (1-2 letters or an emoji) or data-icon="img/logo.png" (an image) to the article.
+    Without it, the project gets its initials in a colored square.
+    The projects below are sample content. Replace them with your own.
+  -->
+  <div id="projects-data" hidden>
+
+    <article class="project" data-name="ledger-api">
+      <script type="text/plain" data-file="readme.md">
+        # ledger-api
+        > Sample project. Replace this with your own.
+
+        Double-entry accounting API with audit trails and idempotent payments.
+
+        ## Highlights
+        - REST API built with **FastAPI** and typed with Pydantic
+        - Transactions stored in PostgreSQL with row-level locking
+        - Idempotency keys on every write endpoint
+
+        ## Run it
+        ```bash
+        pip install -r requirements.txt
+        uvicorn app.main:app --reload
+        ```
+
+        ## Links
+        - [Source code](https://github.com/your-username/ledger-api)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Framework
+        - FastAPI, Pydantic, SQLAlchemy
+
+        ## Data
+        - PostgreSQL, Alembic migrations
+
+        ## Tooling
+        - pytest, Docker, GitHub Actions
+      </script>
+    </article>
+
+    <article class="project" data-name="support-copilot">
+      <script type="text/plain" data-file="readme.md">
+        # support-copilot
+        > Sample project. Replace this with your own.
+
+        AI assistant that answers customer questions from a company knowledge base.
+
+        ## Highlights
+        - Retrieval-augmented answers using `pgvector` embeddings
+        - Streams responses from an **LLM** over server-sent events
+        - Hands off to a human agent when confidence is low
+
+        ## Links
+        - [Source code](https://github.com/your-username/support-copilot)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## AI
+        - LLM APIs, embeddings, prompt templates
+
+        ## Backend
+        - FastAPI, PostgreSQL with pgvector, Redis
+      </script>
+    </article>
+
+    <article class="project" data-name="task-runner">
+      <script type="text/plain" data-file="readme.md">
+        # task-runner
+        > Sample project. Replace this with your own.
+
+        Background job service for reports, emails and data imports.
+
+        ## Highlights
+        - Retries with exponential backoff
+        - Job status endpoint for the frontend
+        - Scheduled jobs through a cron-style config
+
+        ## Links
+        - [Source code](https://github.com/your-username/task-runner)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Backend
+        - Django, Celery, Redis
+
+        ## Data
+        - PostgreSQL
+      </script>
+    </article>
+
+    <article class="project" data-name="doc-search">
+      <script type="text/plain" data-file="readme.md">
+        # doc-search
+        > Sample project. Replace this with your own.
+
+        Semantic search over PDF and Markdown documents.
+
+        ## Highlights
+        - Splits documents into chunks and embeds them
+        - Combines keyword and vector search for ranking
+        - Simple `/search?q=` endpoint
+
+        ## Links
+        - [Source code](https://github.com/your-username/doc-search)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Backend
+        - FastAPI, PostgreSQL with pgvector
+
+        ## AI
+        - Embedding models, reranking
+      </script>
+    </article>
+
+    <article class="project" data-name="auth-service">
+      <script type="text/plain" data-file="readme.md">
+        # auth-service
+        > Sample project. Replace this with your own.
+
+        Standalone login and token service shared by several apps.
+
+        ## Highlights
+        - OAuth2 password and refresh token flows
+        - Role-based permissions
+        - Rate limiting on login attempts
+
+        ## Links
+        - [Source code](https://github.com/your-username/auth-service)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Backend
+        - Django REST framework, JWT
+
+        ## Data
+        - PostgreSQL, Redis
+      </script>
+    </article>
+
+  </div>
+</section>
+
 
 <footer class="foot">
   <div class="wrap">
@@ -184,6 +627,7 @@
       <a href="https://github.com/your-username" target="_blank" rel="noopener">github</a>
       <a href="https://www.codewars.com/users/your-username" target="_blank" rel="noopener">codewars</a>
       <a href="#projects">projects</a>
+      <a href="#about">about</a>
       <a href="#contact">contact</a>
     </nav>
     <a class="top" href="#home">back to top ↑</a>
@@ -208,4 +652,427 @@
   })();
 </script>
 
+<script>
+  /* Projects IDE. Reads the <article class="project"> blocks in #projects-data. */
+  (function () {
+    var data = document.getElementById("projects-data");
+    if (!data) return;
+
+    var FILES = ["readme.md", "technologies.md"];
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function dedent(t) {
+      t = t.replace(/^\s*\n/, "").replace(/\s+$/, "");
+      var ls = t.split("\n"), min = 1e9;
+      ls.forEach(function (l) {
+        if (l.trim()) { var n = l.match(/^\s*/)[0].length; if (n < min) min = n; }
+      });
+      if (min === 1e9) min = 0;
+      return ls.map(function (l) { return l.slice(min); }).join("\n");
+    }
+
+    var projects = [].map.call(data.querySelectorAll(".project"), function (a) {
+      var files = {};
+      [].forEach.call(a.querySelectorAll("script[data-file]"), function (s) {
+        files[s.getAttribute("data-file")] = dedent(s.textContent);
+      });
+      return { name: a.getAttribute("data-name") || "project", icon: a.getAttribute("data-icon") || "", files: files };
+    });
+    if (!projects.length) return;
+
+    var tabsEl = document.getElementById("p-tabs");
+    var prev = document.getElementById("p-prev");
+    var next = document.getElementById("p-next");
+    var rootEl = document.getElementById("root-name");
+    var filesEl = document.getElementById("files");
+    var etabsEl = document.getElementById("e-tabs");
+    var codeEl = document.getElementById("code");
+    var rootIconEl = document.getElementById("root-icon");
+    var rootPathEl = document.getElementById("root-path");
+    var pathEl = document.getElementById("st-path");
+    var posEl = document.getElementById("st-pos");
+    var state = { p: 0, f: FILES[0], v: "preview" };
+
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    function inline(s) {
+      s = esc(s);
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>`]+)\)/g,
+        '<span class="mk">[</span><a href="$2" target="_blank" rel="noopener">$1</a><span class="mk">](</span>$2<span class="mk">)</span>');
+      s = s.replace(/`([^`]+)`/g, '<span class="cs">`$1`</span>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<span class="b">**$1**</span>');
+      return s;
+    }
+
+    function line(l) {
+      var m;
+      if ((m = /^(#{1,6})(\s+)(.*)$/.exec(l))) return '<span class="h"><span class="mk">' + m[1] + "</span>" + m[2] + inline(m[3]) + "</span>";
+      if ((m = /^(\s*)([-*])(\s+)(.*)$/.exec(l))) return m[1] + '<span class="bul">' + m[2] + "</span>" + m[3] + inline(m[4]);
+      if ((m = /^(\s*)(\d+\.)(\s+)(.*)$/.exec(l))) return m[1] + '<span class="bul">' + m[2] + "</span>" + m[3] + inline(m[4]);
+      if ((m = /^>\s?(.*)$/.exec(l))) return '<span class="mk">&gt;</span> <span class="q">' + inline(m[1]) + "</span>";
+      return inline(l);
+    }
+
+    function renderCode(text) {
+      var lines = text.split("\n"), fence = false, html = "";
+      lines.forEach(function (l, i) {
+        var cls = "tx", inner;
+        if (/^\s*```/.test(l)) { fence = !fence; cls += " fence"; inner = esc(l); }
+        else if (fence) { cls += " fb"; inner = esc(l); }
+        else inner = line(l);
+        html += '<div class="row"><span class="no">' + (i + 1) + '</span><span class="' + cls + '">' + (inner || "&#8203;") + "</span></div>";
+      });
+      codeEl.innerHTML = html;
+      return lines.length;
+    }
+
+    var ICON_COLORS = [["#fca311", "#000000"], ["#3574f0", "#ffffff"], ["#6aab73", "#000000"], ["#cf8e6d", "#000000"], ["#9b6bdf", "#ffffff"]];
+    function fillIcon(el, p) {
+      var ic = p.icon;
+      var small = el.classList.contains("sm");
+      el.textContent = "";
+      el.style.background = "";
+      el.style.color = "";
+      el.classList.remove("emoji");
+      if (ic && (/^(https?:|data:image\/)|^\.{0,2}\//i.test(ic) || /\.(svg|png|jpe?g|webp|gif)$/i.test(ic))) {
+        var img = document.createElement("img");
+        img.src = ic; img.alt = "";
+        el.style.background = "transparent";
+        el.appendChild(img);
+        return;
+      }
+      if (ic && /[^\x00-\x7f]/.test(ic)) {
+        el.classList.add("emoji");
+        el.textContent = ic;
+        return;
+      }
+      var h = 0;
+      for (var k = 0; k < p.name.length; k++) h = (h * 31 + p.name.charCodeAt(k)) >>> 0;
+      var c = ICON_COLORS[h % ICON_COLORS.length];
+      el.style.background = c[0];
+      el.style.color = c[1];
+      el.textContent = (ic || p.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)).toUpperCase() || "PR";
+    }
+    function makeIcon(p) {
+      var el = document.createElement("span");
+      el.className = "pic";
+      el.setAttribute("aria-hidden", "true");
+      fillIcon(el, p);
+      return el;
+    }
+
+    function mdInline(s) {
+      s = esc(s);
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>`]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      return s;
+    }
+
+    function renderMd(text) {
+      var lines = text.split("\n"), out = "", i = 0, m;
+      var ul = /^\s*[-*]\s+/, ol = /^\s*\d+\.\s+/, fenceRe = /^\s*```/;
+      while (i < lines.length) {
+        var l = lines[i];
+        if (fenceRe.test(l)) {
+          var buf = []; i++;
+          while (i < lines.length && !fenceRe.test(lines[i])) { buf.push(lines[i]); i++; }
+          i++;
+          out += "<pre><code>" + esc(buf.join("\n")) + "</code></pre>";
+        } else if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) {
+          out += "<h" + m[1].length + ">" + mdInline(m[2]) + "</h" + m[1].length + ">"; i++;
+        } else if (ul.test(l)) {
+          out += "<ul>";
+          while (i < lines.length && ul.test(lines[i])) { out += "<li>" + mdInline(lines[i].replace(ul, "")) + "</li>"; i++; }
+          out += "</ul>";
+        } else if (ol.test(l)) {
+          out += "<ol>";
+          while (i < lines.length && ol.test(lines[i])) { out += "<li>" + mdInline(lines[i].replace(ol, "")) + "</li>"; i++; }
+          out += "</ol>";
+        } else if (/^>/.test(l)) {
+          var q = [];
+          while (i < lines.length && /^>/.test(lines[i])) { q.push(lines[i].replace(/^>\s?/, "")); i++; }
+          out += "<blockquote>" + mdInline(q.join(" ")) + "</blockquote>";
+        } else if (!l.trim()) {
+          i++;
+        } else {
+          var para = [l]; i++;
+          while (i < lines.length && lines[i].trim() && !/^(\s*```|#{1,6}\s|\s*[-*]\s|\s*\d+\.\s|>)/.test(lines[i])) { para.push(lines[i]); i++; }
+          out += "<p>" + mdInline(para.join(" ")) + "</p>";
+        }
+      }
+      codeEl.innerHTML = out;
+    }
+
+    function button(cls, text, onclick) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.textContent = text; b.addEventListener("click", onclick);
+      return b;
+    }
+
+    function bindArrows(list) {
+      list.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var tabs = [].slice.call(list.querySelectorAll("[role=tab]"));
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        var n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[n].focus(); tabs[n].click(); e.preventDefault();
+      });
+    }
+
+    var ptabs = projects.map(function (p, i) {
+      var b = button("ptab", "", function () { state.p = i; state.f = FILES[0]; update(true); });
+      var nm = document.createElement("span");
+      nm.textContent = p.name;
+      b.appendChild(makeIcon(p));
+      b.appendChild(nm);
+      b.setAttribute("role", "tab");
+      tabsEl.appendChild(b);
+      return b;
+    });
+    var sfiles = FILES.map(function (f) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "sfile";
+      var ic = document.createElement("span"); ic.className = "ic"; ic.setAttribute("aria-hidden", "true");
+      var nm = document.createElement("span"); nm.textContent = f;
+      b.appendChild(ic); b.appendChild(nm);
+      b.addEventListener("click", function () { state.f = f; update(false); });
+      filesEl.appendChild(b);
+      return b;
+    });
+    var etabs = FILES.map(function (f) {
+      var b = button("etab", f, function () { state.f = f; update(false); });
+      b.setAttribute("role", "tab");
+      etabsEl.appendChild(b);
+      return b;
+    });
+    bindArrows(tabsEl);
+    bindArrows(etabsEl);
+    var vPrev = document.getElementById("v-prev");
+    var vSrc = document.getElementById("v-src");
+    vPrev.addEventListener("click", function () { state.v = "preview"; update(false); });
+    vSrc.addEventListener("click", function () { state.v = "source"; update(false); });
+
+    function arrows() {
+      prev.disabled = tabsEl.scrollLeft <= 1;
+      next.disabled = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 1;
+    }
+    function reveal(t) {
+      var l = t.offsetLeft, r = l + t.offsetWidth;
+      if (l < tabsEl.scrollLeft) tabsEl.scrollTo({ left: l - 8, behavior: reduce ? "auto" : "smooth" });
+      else if (r > tabsEl.scrollLeft + tabsEl.clientWidth) tabsEl.scrollTo({ left: r - tabsEl.clientWidth + 8, behavior: reduce ? "auto" : "smooth" });
+    }
+    function slide(dir) {
+      tabsEl.scrollBy({ left: dir * Math.max(160, tabsEl.clientWidth * 0.6), behavior: reduce ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function () { slide(-1); });
+    next.addEventListener("click", function () { slide(1); });
+    tabsEl.addEventListener("scroll", arrows, { passive: true });
+    window.addEventListener("resize", arrows);
+
+    function update(scrollTab) {
+      var p = projects[state.p];
+      ptabs.forEach(function (t, i) { t.setAttribute("aria-selected", i === state.p ? "true" : "false"); });
+      sfiles.forEach(function (b, i) { b.setAttribute("aria-current", FILES[i] === state.f ? "true" : "false"); });
+      etabs.forEach(function (b, i) { b.setAttribute("aria-selected", FILES[i] === state.f ? "true" : "false"); });
+      vPrev.setAttribute("aria-pressed", state.v === "preview" ? "true" : "false");
+      vSrc.setAttribute("aria-pressed", state.v === "source" ? "true" : "false");
+      rootEl.textContent = p.name;
+      rootPathEl.textContent = "~/projects/" + p.name;
+      fillIcon(rootIconEl, p);
+      pathEl.textContent = p.name + " › " + state.f;
+      var src = p.files[state.f] || "";
+      codeEl.className = state.v === "preview" ? "code preview" : "code";
+      if (state.v === "preview") renderMd(src); else renderCode(src);
+      posEl.textContent = "1:1    LF    UTF-8    4 spaces";
+      codeEl.scrollTop = 0;
+      if (scrollTab) reveal(ptabs[state.p]);
+      arrows();
+    }
+    update(false);
+  })();
+</script>
+
+<script>
+  /* Pixel dissolve: navy squares thin out into black as the band scrolls through the screen. */
+  (function () {
+    var band = document.getElementById("px-fade");
+    var cv = document.getElementById("px-canvas");
+    if (!band || !cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var navy = (getComputedStyle(document.documentElement).getPropertyValue("--navy") || "#14213d").trim();
+    var cw = 14, cols = 0, rows = 0, noise = [], lastP = -1, queued = false;
+
+    function rng(seed) {
+      return function () {
+        seed = (seed + 0x6D2B79F5) | 0;
+        var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function size() {
+      var r = band.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.max(1, Math.round(r.width * dpr));
+      cv.height = Math.max(1, Math.round(r.height * dpr));
+      cw = Math.max(4, Math.round((r.width < 600 ? 8 : 10) * dpr));
+      cols = Math.ceil(cv.width / cw);
+      rows = Math.ceil(cv.height / cw);
+      var rand = rng(20261210);
+      noise = new Array(cols * rows);
+      for (var i = 0; i < noise.length; i++) noise[i] = rand();
+      lastP = -1;
+    }
+
+    function progress() {
+      var r = band.getBoundingClientRect(), vh = window.innerHeight || 1;
+      return Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+    }
+
+    function draw(force) {
+      var p = reduce ? 0.5 : progress();
+      if (!force && Math.abs(p - lastP) < 0.002) return;
+      lastP = p;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = navy;
+      for (var y = 0; y < rows; y++) {
+        var f = rows > 1 ? y / (rows - 1) : 1;
+        for (var x = 0; x < cols; x++) {
+          var i = y * cols + x;
+          var threshold = noise[i] * 0.8 + f * 0.2;
+          if (p < threshold) ctx.fillRect(x * cw, y * cw, cw, cw);
+        }
+      }
+    }
+
+    function onScroll() {
+      if (reduce || queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; draw(false); });
+    }
+
+    function refresh() { size(); draw(true); }
+    refresh();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", refresh);
+    window.addEventListener("load", refresh);
+  })();
+</script>
+
+<script>
+  /* Photo pixels reveal on load and cover again as each portrait scrolls out of view. */
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var images = [].slice.call(document.querySelectorAll(".pixel-image"));
+    if (reduce || !images.length) return;
+
+    var duration = 1100, started = performance.now(), states = [], queued = false;
+
+    function rng(seed) {
+      return function () {
+        seed = (seed + 0x6D2B79F5) | 0;
+        var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function makeState(el, index) {
+      var canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      el.appendChild(canvas);
+      var state = {
+        el: el, canvas: canvas, ctx: canvas.getContext("2d"),
+        ranks: [], cols: 0, rows: 0, cell: 0, cover: "#14213d", lastCount: -1
+      };
+      state.seed = 20261210 + index * 977;
+      return state;
+    }
+
+    function resize(state) {
+      var rect = state.el.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      state.canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      state.canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      state.cell = Math.max(8, Math.round((rect.width < 600 ? 12 : 16) * dpr));
+      state.cols = Math.ceil(state.canvas.width / state.cell);
+      state.rows = Math.ceil(state.canvas.height / state.cell);
+      state.cover = getComputedStyle(state.el).backgroundColor || "#14213d";
+      var total = state.cols * state.rows, rand = rng(state.seed), cells = new Array(total);
+      for (var i = 0; i < total; i++) cells[i] = { index: i, order: rand() };
+      cells.sort(function (a, b) { return a.order - b.order; });
+      state.ranks = new Array(total);
+      for (var j = 0; j < total; j++) state.ranks[cells[j].index] = j;
+      state.lastCount = -1;
+    }
+
+    function scrollProgress(state) {
+      var rect = state.el.getBoundingClientRect(), vh = window.innerHeight || 1;
+      if (state.el.classList.contains("photo-pixel")) {
+        return rect.height ? Math.max(0, Math.min(1, rect.bottom / rect.height)) : 0;
+      }
+      var amount = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+      return rect.height ? Math.max(0, Math.min(1, amount / rect.height)) : 0;
+    }
+
+    function draw(state, progress) {
+      var total = state.cols * state.rows;
+      var revealed = Math.floor(Math.max(0, Math.min(1, progress)) * total);
+      if (revealed === state.lastCount) return;
+      state.lastCount = revealed;
+      var ctx = state.ctx;
+      ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
+      ctx.fillStyle = state.cover;
+      for (var i = 0; i < total; i++) {
+        if (state.ranks[i] >= revealed) {
+          var x = (i % state.cols) * state.cell;
+          var y = Math.floor(i / state.cols) * state.cell;
+          ctx.fillRect(x, y, state.cell, state.cell);
+        }
+      }
+    }
+
+    function currentProgress(state, now) {
+      var loadProgress = Math.max(0, Math.min(1, (now - started) / duration));
+      return Math.min(scrollProgress(state), loadProgress);
+    }
+
+    images.forEach(function (el, index) { states.push(makeState(el, index)); });
+
+    function update(now) {
+      states.forEach(function (state) {
+        draw(state, currentProgress(state, now));
+      });
+      if (now - started < duration) requestAnimationFrame(update);
+    }
+
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var now = performance.now();
+        states.forEach(function (state) { draw(state, currentProgress(state, now)); });
+      });
+    }
+
+    function onResize() {
+      states.forEach(resize);
+      onScroll();
+    }
+
+    states.forEach(function (state) {
+      resize(state);
+      draw(state, 0);
+    });
+    requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    window.addEventListener("load", onResize);
+  })();
+</script>
 </body></html>
