@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dev Portfolio Terminal</title>
+<meta name="claude:search" content="Developer portfolio page for a Python backend developer. A navbar, a hero styled as a terminal window with photo, headline, tech stack, buttons and profile links, then a projects section styled like a PyCharm window in its dark theme: scrollable project tabs, a file sidebar and a code editor showing each project's readme.md and technologies.md. An About section follows: the navy background dissolves into black in pixels on scroll, with a duotone portrait, bio, tech lists and a CV link. Contact is an airmail postcard with a composer and pixel stamp. Dark navy, black, amber.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">~/<span>amr</span></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-main"><span id="nav-ico" aria-hidden="true">☰</span> menu</button>
+    <nav aria-label="Main" id="nav-main">
+      <ul>
+        <li><a href="#home">home</a></li>
+        <li><a href="#about">./my_story</a></li>
+        <li><a href="#technologies">./technologies</a></li>
+        <li><a href="#projects">./projects</a></li>
+        <li><a href="#interests">./interests</a></li>
+        <li><a href="#contact">./contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home" class="wrap">
+  <section class="hero" aria-label="Introduction">
+    <div class="win">
+      <div class="titlebar">
+        <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span>
+        <span class="t">amr@backend: ~/portfolio</span>
+      </div>
+
+      <div class="tui">
+        <p class="cmd"><span class="ps">$</span>python portfolio.py --about</p>
+
+        <div class="grid">
+          <div class="box photo-box">
+            <span class="tag">photo.png</span>
+            <!-- Replace src with your own photo, e.g. src="me.jpg" -->
+            <div class="photo-pixel pixel-image"><img alt="Portrait of the developer" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%2314213d'/%3E%3Ccircle cx='100' cy='78' r='34' fill='%23e5e5e5'/%3E%3Cpath d='M36 200c0-44 28-72 64-72s64 28 64 72z' fill='%23e5e5e5'/%3E%3C/svg%3E"></div>
+          </div>
+
+          <div class="box">
+            <span class="tag">profile.md</span>
+            <h1>Building reliable backends and intelligent software.<span class="cursor" aria-hidden="true"></span></h1>
+            <p class="role">Python Backend Developer</p>
+            <p class="desc">I build scalable APIs, AI-powered applications, and backend systems that solve real-world problems.</p>
+
+            <ul class="stack" aria-label="Tech stack">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>Django</li>
+              <li>PostgreSQL</li>
+              <li>LLMs &amp; AI</li>
+            </ul>
+
+            <div class="actions">
+              <a class="btn primary" href="#projects">Explore projects</a>
+              <a class="btn ghost" href="#contact">Contact me</a>
+            </div>
+          </div>
+        </div>
+
+        <ul class="links" aria-label="Find me online">
+          <li><a href="https://github.com/codeBOKER" target="_blank" rel="noopener"><span class="k">github</span> ↗ codeBOKER</a></li>
+          <li><button type="button" id="mail" data-email="amr6000baker@gmail.com"><span class="k">gmail</span> amr6000baker@gmail.com<span class="hint" id="mail-hint">click to copy</span></button></li>
+          <!-- <li><a href="tel:+000000" target="_blank" rel="noopener"><span class="k">phone number</span> ↗  </a></li> -->
+        </ul>
+      </div>
+
+      <div class="status" role="presentation">
+        <span class="mode">NORMAL</span>
+        <span class="file">portfolio.py</span>
+        <span class="pos">utf-8 · 1:1</span>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- <div class="px-fade" id="px-fade" aria-hidden="true"><canvas id="px-canvas"></canvas></div> -->
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="about-title">$ ls ./my_story </h2>
+
+    <div class="a-grid">
+      <figure class="a-photo">
+        <span class="lab">IDENTITY_PORTRAIT.png</span>
+        <!-- Replace src with your photo. Remove the word "duo" from the class to show it in its original colors. -->
+        <div class="ph duo pixel-image"><img alt="Portrait of the developer" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 250'%3E%3Crect width='200' height='250' fill='%2314213d'/%3E%3Ccircle cx='100' cy='98' r='40' fill='%23e5e5e5'/%3E%3Cpath d='M26 250c0-56 34-92 74-92s74 36 74 92z' fill='%23e5e5e5'/%3C/svg%3E"></div>
+        <dl class="meta">
+          <div><dt>Approach:</dt><dd>Clear contracts · testing · reliability</dd></div>
+          <div><dt>Status</dt><dd>Open to work</dd></div>
+        </dl>
+      </figure>
+
+      <div class="a-copy">
+        <div>
+          <h3>Backend systems that stay fast, clear and dependable.</h3>
+          <p>I'm a Python backend developer who enjoys turning complex requirements into systems people can rely on. I build APIs, shape data models and connect services, paying attention to the details that matter after launch: clear contracts, predictable behavior and code that's easy to understand.</p>
+          <p>I also build with LLMs, bringing the same engineering discipline to retrieval, prompts and tool calls. I think about how these features behave in real products: what they can access, how their results are logged and what happens when a model or dependency fails.</p>
+          <p>My aim is software that's clear to use today and straightforward for the next person to maintain tomorrow.</p>
+        </div>
+
+        <div class="a-bottom">
+          <div class="philo">
+            <h4>ENGINEERING_PRINCIPLE</h4>
+            <blockquote>"Good backend work is mostly invisible. It is simple to run, easy to change, and clear about how it fails."</blockquote>
+          </div>
+
+          <!-- Replace the address with the link to your CV -->
+          <a class="cv" href="https://your-site.com/your-cv.pdf" target="_blank" rel="noopener">Download_CV &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="technologies" class="tech" aria-labelledby="tech-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="tech-title"><span class="ps">$</span>ls ~/technologies</h2>
+    <!-- Edit the list in the script at the bottom (const SKILLS): name, kind, level (0-100) and icon. -->
+    <h3 class="t-cat">// backend</h3>
+    <div class="t-grid" id="t-grid"></div>
+    <h3 class="t-cat">// frontend</h3>
+    <div class="t-grid" id="t-grid-fe"></div>
+  </div>
+</section>
+
+<section id="projects" class="wrap projects" aria-label="Projects">
+  <h2 class="sec-title"><span class="ps">$</span>ls ~/projects</h2>
+
+  <div class="pj-pin" id="pj-pin"><div class="pj-stage" id="pj-stage">
+  <div class="ide" id="ide">
+    <div class="pc-toolbar">
+      <span class="lights" aria-hidden="true"><i class="l r"></i><i class="l y"></i><i class="l g"></i></span>
+      <button class="parrow" id="p-prev" type="button" aria-label="Scroll projects left">‹</button>
+      <div class="ptabs-scroll" id="p-tabs" role="tablist" aria-label="Projects"></div>
+      <button class="parrow" id="p-next" type="button" aria-label="Scroll projects right">›</button>
+      <span class="pc-branch">main</span>
+    </div>
+
+    <div class="ide-body">
+      <div class="stripe" aria-hidden="true"><span class="tw"></span></div>
+      <aside class="side" aria-label="Project files">
+        <div class="side-h"><span>Project</span><span class="chev" aria-hidden="true">▾</span></div>
+        <div class="trow root"><span class="cv" aria-hidden="true">▾</span><span class="pic sm" id="root-icon" aria-hidden="true"></span><span id="root-name"></span><span class="tpath" id="root-path"></span></div>
+        <div class="files" id="files"></div>
+      </aside>
+      <div class="editor">
+        <div class="etabbar">
+          <div class="etabs" id="e-tabs" role="tablist" aria-label="Open files"></div>
+          <div class="vmodes" role="group" aria-label="View mode">
+            <button class="vbtn" id="v-prev" type="button" aria-pressed="true">Preview</button>
+            <button class="vbtn" id="v-src" type="button" aria-pressed="false">Source</button>
+          </div>
+        </div>
+        <div class="code" id="code" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="pc-status">
+      <span class="spath" id="st-path"></span>
+      <span id="st-pos"></span>
+    </div>
+  </div>
+  </div></div>
+
+  <!--
+    ADD A PROJECT: copy one <article class="project"> block below, paste it at the end of this list,
+    change data-name, and edit the text of the two files (markdown). Each new project becomes a new tab.
+    Optional icon: add data-icon="AI" (1-2 letters or an emoji) or data-icon="img/logo.png" (an image) to the article.
+    Without it, the project gets its initials in a colored square.
+    The projects below are sample content. Replace them with your own.
+  -->
+  <div id="projects-data" hidden>
+
+    <article class="project" data-name="ledger-api">
+      <script type="text/plain" data-file="readme.md">
+        # ledger-api
+        > Sample project. Replace this with your own.
+
+        Double-entry accounting API with audit trails and idempotent payments.
+
+        ## Highlights
+        - REST API built with **FastAPI** and typed with Pydantic
+        - Transactions stored in PostgreSQL with row-level locking
+        - Idempotency keys on every write endpoint
+
+        ## Run it
+        ```bash
+        pip install -r requirements.txt
+        uvicorn app.main:app --reload
+        ```
+
+        ## Links
+        - [Source code](https://github.com/your-username/ledger-api)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Framework
+        - FastAPI, Pydantic, SQLAlchemy
+
+        ## Data
+        - PostgreSQL, Alembic migrations
+
+        ## Tooling
+        - pytest, Docker, GitHub Actions
+      </script>
+    </article>
+
+    <article class="project" data-name="support-copilot">
+      <script type="text/plain" data-file="readme.md">
+        # support-copilot
+        > Sample project. Replace this with your own.
+
+        AI assistant that answers customer questions from a company knowledge base.
+
+        ## Highlights
+        - Retrieval-augmented answers using `pgvector` embeddings
+        - Streams responses from an **LLM** over server-sent events
+        - Hands off to a human agent when confidence is low
+
+        ## Links
+        - [Source code](https://github.com/your-username/support-copilot)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## AI
+        - LLM APIs, embeddings, prompt templates
+
+        ## Backend
+        - FastAPI, PostgreSQL with pgvector, Redis
+      </script>
+    </article>
+
+    <article class="project" data-name="task-runner">
+      <script type="text/plain" data-file="readme.md">
+        # task-runner
+        > Sample project. Replace this with your own.
+
+        Background job service for reports, emails and data imports.
+
+        ## Highlights
+        - Retries with exponential backoff
+        - Job status endpoint for the frontend
+        - Scheduled jobs through a cron-style config
+
+        ## Links
+        - [Source code](https://github.com/your-username/task-runner)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Backend
+        - Django, Celery, Redis
+
+        ## Data
+        - PostgreSQL
+      </script>
+    </article>
+
+    <article class="project" data-name="doc-search">
+      <script type="text/plain" data-file="readme.md">
+        # doc-search
+        > Sample project. Replace this with your own.
+
+        Semantic search over PDF and Markdown documents.
+
+        ## Highlights
+        - Splits documents into chunks and embeds them
+        - Combines keyword and vector search for ranking
+        - Simple `/search?q=` endpoint
+
+        ## Links
+        - [Source code](https://github.com/your-username/doc-search)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Backend
+        - FastAPI, PostgreSQL with pgvector
+
+        ## AI
+        - Embedding models, reranking
+      </script>
+    </article>
+
+    <article class="project" data-name="auth-service">
+      <script type="text/plain" data-file="readme.md">
+        # auth-service
+        > Sample project. Replace this with your own.
+
+        Standalone login and token service shared by several apps.
+
+        ## Highlights
+        - OAuth2 password and refresh token flows
+        - Role-based permissions
+        - Rate limiting on login attempts
+
+        ## Links
+        - [Source code](https://github.com/your-username/auth-service)
+      </script>
+      <script type="text/plain" data-file="technologies.md">
+        # Technologies
+
+        ## Language
+        - Python 3.12
+
+        ## Backend
+        - Django REST framework, JWT
+
+        ## Data
+        - PostgreSQL, Redis
+      </script>
+    </article>
+
+  </div>
+</section>
+
+<section id="interests" class="wrap interests" aria-labelledby="int-title">
+  <h2 class="sec-title" id="int-title"><span class="ps">$</span>cat ~/interests.md</h2>
+  <!-- Edit the text of any card below. Illustrations are inline SVG, so they stay sharp and contain no people. -->
+  <div class="bento">
+    <div class="bc bc-hero" tabindex="0">
+      <h3>Automate the boring.<br>Connect the smart.</h3>
+      <div class="bc-row">
+        <span class="bc-brand"><span class="ps">$</span>interests</span>
+        <p>Right now I am into AI and automation, and into MCP: giving models real tools so they can finish the work, not just talk about it.</p>
+      </div>
+    </div>
+
+    <div class="bc bc-art bc-ai" tabindex="0">
+      <svg class="art" viewBox="0 0 380 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Neural network feeding an automated workflow">
+<defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="gl"/></pattern></defs>
+<rect width="380" height="420" fill="url(#g1)"/><g class="ed"><line x1="50" y1="100" x2="140" y2="75"/><line x1="50" y1="100" x2="140" y2="125"/><line x1="50" y1="100" x2="140" y2="175"/><line x1="50" y1="100" x2="140" y2="225"/><line x1="50" y1="150" x2="140" y2="75"/><line x1="50" y1="150" x2="140" y2="125"/><line x1="50" y1="150" x2="140" y2="175"/><line x1="50" y1="150" x2="140" y2="225"/><line x1="50" y1="200" x2="140" y2="75"/><line x1="50" y1="200" x2="140" y2="125"/><line x1="50" y1="200" x2="140" y2="175"/><line x1="50" y1="200" x2="140" y2="225"/><line x1="140" y1="75" x2="230" y2="75"/><line x1="140" y1="75" x2="230" y2="125"/><line x1="140" y1="75" x2="230" y2="175"/><line x1="140" y1="75" x2="230" y2="225"/><line x1="140" y1="125" x2="230" y2="75"/><line x1="140" y1="125" x2="230" y2="125"/><line x1="140" y1="125" x2="230" y2="175"/><line x1="140" y1="125" x2="230" y2="225"/><line x1="140" y1="175" x2="230" y2="75"/><line x1="140" y1="175" x2="230" y2="125"/><line x1="140" y1="175" x2="230" y2="175"/><line x1="140" y1="175" x2="230" y2="225"/><line x1="140" y1="225" x2="230" y2="75"/><line x1="140" y1="225" x2="230" y2="125"/><line x1="140" y1="225" x2="230" y2="175"/><line x1="140" y1="225" x2="230" y2="225"/><line x1="230" y1="75" x2="320" y2="125"/><line x1="230" y1="75" x2="320" y2="175"/><line x1="230" y1="125" x2="320" y2="125"/><line x1="230" y1="125" x2="320" y2="175"/><line x1="230" y1="175" x2="320" y2="125"/><line x1="230" y1="175" x2="320" y2="175"/><line x1="230" y1="225" x2="320" y2="125"/><line x1="230" y1="225" x2="320" y2="175"/></g><polyline class="hl" points="50,150 140,175 230,125 320,125" fill="none"/><rect class="nd-p" x="44" y="94" width="12" height="12"/><rect class="nd-a" x="44" y="144" width="12" height="12"/><rect class="nd-p" x="44" y="194" width="12" height="12"/><rect class="nd-p" x="134" y="69" width="12" height="12"/><rect class="nd-p" x="134" y="119" width="12" height="12"/><rect class="nd-a" x="134" y="169" width="12" height="12"/><rect class="nd-p" x="134" y="219" width="12" height="12"/><rect class="nd-p" x="224" y="69" width="12" height="12"/><rect class="nd-a" x="224" y="119" width="12" height="12"/><rect class="nd-p" x="224" y="169" width="12" height="12"/><rect class="nd-p" x="224" y="219" width="12" height="12"/><rect class="nd-a" x="314" y="119" width="12" height="12"/><rect class="nd-a" x="314" y="169" width="12" height="12"/><rect class="bx" x="28" y="276" width="96" height="38"/><text class="sv-t" x="76" y="299" text-anchor="middle">trigger</text><rect class="bx bx-a" x="142" y="276" width="96" height="38"/><text class="sv-t" x="190" y="299" text-anchor="middle">llm</text><rect class="bx" x="256" y="276" width="96" height="38"/><text class="sv-t" x="304" y="299" text-anchor="middle">action</text><line class="ar" x1="124" y1="295" x2="138" y2="295"/><polygon class="nd-a" points="142,295 136,291 136,299"/><line class="ar" x1="238" y1="295" x2="252" y2="295"/><polygon class="nd-a" points="256,295 250,291 250,299"/></svg>
+      <span class="bc-tag">[01] ai &amp; automation</span>
+      <div class="bc-cap"><strong>Workflows that run themselves.</strong><span>LLM apps and automations that handle the repetitive work, so I can focus on the hard parts.</span></div>
+    </div>
+
+    <div class="bc bc-art bc-mcp" tabindex="0">
+      <svg class="art" viewBox="0 0 380 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An AI client connected through an MCP server to tools">
+<defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="gl"/></pattern></defs>
+<rect width="380" height="420" fill="url(#g2)"/>
+<g class="ed2"><line x1="108" y1="150" x2="148" y2="150"/><path d="M232 150H257V60H282"/><path d="M232 150H257V120H282"/><path d="M232 150H257V180H282"/><path d="M232 150H257V240H282"/></g>
+<rect class="bx" x="22" y="118" width="86" height="64"/><text class="sv-t" x="65" y="148" text-anchor="middle">llm</text><text class="sv-t sv-d" x="65" y="164" text-anchor="middle">client</text>
+<rect class="bx-f" x="148" y="100" width="84" height="100"/><text class="sv-h" x="190" y="148" text-anchor="middle">MCP</text><text class="sv-k" x="190" y="168" text-anchor="middle">server</text>
+<rect class="bx" x="282" y="42" width="78" height="36"/><text class="sv-t" x="321" y="64" text-anchor="middle">database</text><rect class="bx" x="282" y="102" width="78" height="36"/><text class="sv-t" x="321" y="124" text-anchor="middle">files</text><rect class="bx" x="282" y="162" width="78" height="36"/><text class="sv-t" x="321" y="184" text-anchor="middle">api</text><rect class="bx" x="282" y="222" width="78" height="36"/><text class="sv-t" x="321" y="244" text-anchor="middle">git</text><rect class="nd-a" x="112" y="146" width="8" height="8"/><rect class="nd-a" x="250" y="146" width="8" height="8"/><rect class="nd-a" x="266" y="56" width="8" height="8"/><rect class="nd-a" x="266" y="236" width="8" height="8"/>
+<rect class="bx bx-d" x="22" y="290" width="338" height="40"/><text class="sv-t sv-d" x="38" y="314">› "method": "tools/call"</text></svg>
+      <span class="bc-tag">[02] mcp &amp; ai agents</span>
+      <div class="bc-cap"><strong>Connecting models to real tools.</strong><span>MCP servers that give agents safe access to databases, files and APIs.</span></div>
+    </div>
+
+    <div class="bc bc-list">
+      <h3>// currently exploring</h3>
+      <ul>
+        <li>AI Agents</li>
+        <li>LLM Apps</li>
+        <li>Workflow Automation</li>
+        <li class="on">MCP Servers</li>
+        <li>Tool Calling</li>
+      </ul>
+    </div>
+
+    <div class="bc bc-tagline">
+      <span class="glyph">&gt;_</span>
+      <p>Build it once.<br>Let it run.</p>
+      <small>interests.md</small>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact" aria-labelledby="ct-title">
+  <h2 class="sec-title" id="ct-title"><span class="ps">$</span>mail -s "hello"</h2>
+  <!-- Change the email address in data-email and the phone number in data-phone below. They fill every place they appear in this section (the WhatsApp, Gmail and phone icons use them too). The GitHub and Instagram icons have their own links further down. -->
+  <article class="ct-card" id="ct-card" data-email="your.name@gmail.com" data-phone="+00 000 000 0000">
+    <div class="ct-in">
+      <form class="ct-msg" id="ct-form" novalidate>
+        <span class="ct-par">By air mail</span>
+        <h3 class="ct-h">Say hello.</h3>
+        <p class="ct-sub">Got a project, a role or a question? Write a few lines and send them my way.</p>
+
+        <div class="ct-field"><label for="ct-name">From</label><input id="ct-name" name="name" type="text" autocomplete="name" placeholder="your name"></div>
+        <div class="ct-field"><label for="ct-reply">Reply to</label><input id="ct-reply" name="reply" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        <label class="ct-lbl" for="ct-text">Message</label>
+        <textarea id="ct-text" name="message" rows="4" placeholder="Hi, I would like to talk about..."></textarea>
+
+        <div class="ct-via" role="radiogroup" aria-label="Send through">
+          <span class="ct-via-t">Send via</span>
+          <label><input type="radio" name="via" value="wa" checked> WhatsApp</label>
+          <label><input type="radio" name="via" value="gmail"> Gmail</label>
+          <label><input type="radio" name="via" value="mail"> Mail app</label>
+        </div>
+        <div class="ct-actions">
+          <a class="ct-btn" id="ct-send" href="#contact" target="_blank" rel="noopener">Send message</a>
+          <button class="ct-linkbtn" id="ct-copy" type="button">Copy the message instead</button>
+        </div>
+        <p class="ct-note" id="ct-note" role="status">Opens WhatsApp with your message ready. Press send there to finish.</p>
+        <textarea class="ct-fallback" id="ct-fallback" readonly hidden aria-label="Message text to copy"></textarea>
+      </form>
+
+      <div class="ct-to">
+        <div class="ct-to-head">
+          <span class="ct-lab">To:</span>
+          <svg class="ct-pm" viewBox="0 0 112 112" aria-hidden="true" focusable="false">
+            <defs><path id="ct-ring" d="M56 56m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"/></defs>
+            <circle cx="56" cy="56" r="52" stroke-width="2.5"/>
+            <circle cx="56" cy="56" r="26" stroke-width="1.5"/>
+            <text><textPath href="#ct-ring" textLength="224" lengthAdjust="spacing">PYTHON BACKEND DEV • PYTHON BACKEND DEV •</textPath></text>
+            <text x="56" y="60" text-anchor="middle">2026</text>
+          </svg>
+          <div class="ct-stamp" aria-hidden="true"><svg class="ct-env" viewBox="0 0 12 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect x="0" y="0" width="12" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="2" y="1" width="8" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="0" y="2" width="2" height="1"/><rect x="3" y="2" width="6" height="1"/><rect x="10" y="2" width="2" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="4" y="3" width="4" height="1"/><rect x="9" y="3" width="3" height="1"/><rect x="0" y="4" width="4" height="1"/><rect x="8" y="4" width="4" height="1"/><rect x="0" y="5" width="12" height="1"/><rect x="0" y="6" width="12" height="1"/><rect x="0" y="7" width="12" height="1"/></svg><span>1st class</span></div>
+        </div>
+
+        <ul class="ct-addr">
+          <li><span class="k">name</span><span>Your Name</span></li>
+          <li><span class="k">role</span><span>Python Backend Developer</span></li>
+          <li><span class="k">email</span><button type="button" id="ct-copy-email" data-fill="email" title="Click to copy">your.name@gmail.com</button></li>
+          <li><span class="k">phone</span><span data-fill="phone">+00 000 000 0000</span></li>
+        </ul>
+        <nav class="ct-links" aria-label="Contact me">
+          <a class="ct-ic" id="ct-wa" href="https://wa.me/0000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1.3-1.3-2-1-.8.8c-.8-.4-1.5-1.1-1.9-1.9l.8-.8-1-2z"/></svg><span>WhatsApp</span></a>
+          <!-- Replace your-username with your GitHub name -->
+          <a class="ct-ic" href="https://github.com/your-username" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg><span>GitHub</span></a>
+          <a class="ct-ic" id="ct-gm" href="https://mail.google.com/mail/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg><span>Gmail</span></a>
+          <!-- Replace your-username with your Instagram name -->
+          <a class="ct-ic" href="https://www.instagram.com/your-username" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
+          <a class="ct-ic" id="ct-tel" href="tel:+0000000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>Phone</span></a>
+        </nav>
+        <p class="ct-hint">Click an icon to open that app or site. Click the email address to copy it.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="tcmd"><span class="ps">$</span>tree ~/portfolio</p>
+    <p class="tree-root">.</p>
+    <div class="tree-grid">
+<pre class="branch" aria-label="Pages"><span class="d">pages/</span>
+├── <a href="#home">home.py</a>
+├── <a href="#about">my_story.txt</a>
+└── <a href="#contact">contact.text</a></pre>
+<pre class="branch" aria-label="Backend technologies"><a class="d" href="#technologies">backend/</a>
+├── python
+├── fastapi
+├── django
+├── postgresql
+├── docker
+├── git
+├── linux
+└── llms-ai</pre>
+<pre class="branch" aria-label="Frontend technologies"><a class="d" href="#technologies">frontend/</a>
+├── html
+├── css
+├── javascript
+├── react
+├── typescript
+└── tailwind</pre>
+<pre class="branch" aria-label="Projects"><a class="d" href="#projects">projects/</a>
+├── ledger-api
+├── support-copilot
+├── task-runner
+├── doc-search
+└── auth-service</pre>
+<pre class="branch" aria-label="Interests"><a class="d" href="#interests">interests/</a>
+├── ai-automation
+└── mcp-agents</pre>
+<pre class="branch" aria-label="Links"><span class="d">links/</span>
+├── <a href="https://github.com/your-username" target="_blank" rel="noopener">github ↗</a>
+└── <a href="https://www.codewars.com/users/your-username" target="_blank" rel="noopener">codewars ↗</a></pre>
+    </div>
+    <p class="tsum"><span>6 directories, 26 files · © 2026 Your Name. Python backend developer.</span><a href="#home">back_to_top.sh ↑</a></p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
