@@ -711,6 +711,42 @@
   .ct-ic:hover span { color: var(--black); }
   @media (max-width: 420px) { .ct-links { gap: 0.4rem; } .ct-ic span { font-size: 0.5rem; } }
 
+  /* Project document previews: markdown tables, README images, tech tiles and link cards. */
+  .code.preview.project-sheet { background: radial-gradient(ellipse at 92% 0%, rgba(252, 163, 17, 0.07), transparent 34%), var(--pc-bg); }
+  .project-sheet h1 { margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(252, 163, 17, 0.36); letter-spacing: -0.025em; }
+  .project-sheet h2 { margin-top: 1.6rem; color: var(--amber); font-family: var(--mono); font-size: 0.92rem; letter-spacing: 0.035em; }
+  .project-sheet blockquote { max-width: 78ch; margin: 0 0 1.3rem; padding: 0.85rem 1rem; color: var(--pc-text); background: linear-gradient(100deg, rgba(252, 163, 17, 0.1), rgba(20, 33, 61, 0.08)); border-left: 3px solid var(--amber); font-size: 1.03rem; }
+  .project-sheet pre { border: 1px solid rgba(252, 163, 17, 0.2); box-shadow: inset 3px 0 0 rgba(252, 163, 17, 0.25); }
+  .project-sheet li::marker { color: var(--amber); }
+  .preview hr { height: 1px; margin: 1.4rem 0; border: 0; background: var(--pc-border); }
+  .preview .md-image { display: block; max-width: min(100%, 680px); max-height: 360px; margin: 0.9rem auto 1.2rem; object-fit: contain; background: #080a0e; border: 1px solid var(--pc-border); }
+  .preview .table-wrap { max-width: 100%; margin: 0 0 1.2rem; overflow-x: auto; border: 1px solid var(--pc-border); }
+  .preview table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+  .preview th, .preview td { min-width: 120px; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--pc-border); text-align: left; vertical-align: top; }
+  .preview th { color: var(--amber); background: #10141d; font-family: var(--mono); font-size: 0.8em; }
+  .preview tr:last-child td { border-bottom: 0; }
+  .code.preview.tech-sheet { background: radial-gradient(ellipse at 90% 0%, rgba(252, 163, 17, 0.08), transparent 32%), var(--pc-bg); }
+  .tech-sheet h1 { padding: 0 0 1rem; border-bottom: 1px solid rgba(252, 163, 17, 0.32); }
+  .tech-sheet h2 { margin-top: 1.35rem; padding: 0; border: 0; color: var(--amber); font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tech-sheet ul { display: flex; flex-wrap: wrap; gap: 0.55rem; max-width: 900px; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .tech-sheet li { margin: 0; padding: 0.48rem 0.72rem; color: var(--pc-text); background: linear-gradient(135deg, rgba(252, 163, 17, 0.11), rgba(20, 33, 61, 0.42)); border: 1px solid rgba(252, 163, 17, 0.32); border-radius: 3px; font-family: var(--mono); font-size: 0.78rem; }
+  .tech-sheet li::before { content: "▸"; margin-right: 0.65ch; color: var(--amber); }
+  .tech-sheet a { color: var(--pc-link); }
+  .code.preview.links-sheet { background: radial-gradient(ellipse at 8% 0%, rgba(53, 116, 240, 0.1), transparent 35%), var(--pc-bg); }
+  .links-sheet h2 { display: flex; align-items: center; gap: 0.7rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--pc-border); font-size: 1rem; }
+  .links-sheet h2::before { content: "//"; color: var(--amber); font-family: var(--mono); }
+  .links-sheet ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0.65rem; max-width: 900px; margin: 0.8rem 0 1.5rem; padding: 0; list-style: none; }
+  .links-sheet li { min-width: 0; margin: 0; padding: 0.85rem 1rem; background: #0b0e14; border: 1px solid var(--pc-border); overflow-wrap: anywhere; }
+  .links-sheet li::before { content: "↗"; display: inline-grid; width: 1.5rem; height: 1.5rem; margin-right: 0.6rem; place-items: center; color: var(--black); background: var(--amber); font-family: var(--mono); font-size: 0.82rem; font-weight: 700; }
+  .links-sheet li a { color: var(--pc-text); font-weight: 600; text-decoration: none; }
+  .links-sheet li a:hover { color: var(--amber); text-decoration: underline; }
+  .links-sheet p { max-width: 76ch; padding: 0.8rem 1rem; color: var(--pc-dim); border-left: 2px solid var(--amber); background: #0b0e14; }
+  @media (max-width: 720px) {
+    .code.preview { padding: 18px 16px; }
+    .tech-sheet ul { gap: 0.45rem; }
+    .tech-sheet li { font-size: 0.72rem; }
+  }
+
   /* Contact: choose the service the message is sent through. */
   .ct-via { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem; margin-top: 1.3rem; }
   .ct-via-t { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy); }

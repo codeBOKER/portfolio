@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dev Portfolio Terminal</title>
-<meta name="claude:search" content="Developer portfolio page for a Python backend developer. A navbar, a hero styled as a terminal window with photo, headline, tech stack, buttons and profile links, then a projects section styled like a PyCharm window in its dark theme: scrollable project tabs, a file sidebar and a code editor showing each project's readme.md and technologies.md. An About section follows: the navy background dissolves into black in pixels on scroll, with a duotone portrait, bio, tech lists and a CV link. Contact is an airmail postcard with a composer and pixel stamp. Dark navy, black, amber.">
+<meta name="claude:search" content="Developer portfolio page for a Python backend developer. A navbar, a terminal-style hero with profile and tech stack, then a projects section styled like a dark PyCharm window with project tabs and README, technologies, and links previews. The About section has a duotone portrait, bio, tech lists and a CV link. Contact is an airmail postcard. Dark navy, black, amber.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -123,7 +123,7 @@
 
 <section id="technologies" class="tech" aria-labelledby="tech-title">
   <div class="wrap">
-    <h2 class="sec-title" id="tech-title"><span class="ps">$</span>ls ~/technologies</h2>
+    <h2 class="sec-title" id="tech-title"><span class="ps">$</span>ls ./technologies</h2>
     <!-- Edit the list in the script at the bottom (const SKILLS): name, kind, level (0-100) and icon. -->
     <h3 class="t-cat">// backend</h3>
     <div class="t-grid" id="t-grid"></div>
@@ -133,7 +133,7 @@
 </section>
 
 <section id="projects" class="wrap projects" aria-label="Projects">
-  <h2 class="sec-title"><span class="ps">$</span>ls ~/projects</h2>
+  <h2 class="sec-title"><span class="ps">$</span>ls ./projects</h2>
 
   <div class="pj-pin" id="pj-pin"><div class="pj-stage" id="pj-stage">
   <div class="ide" id="ide">
@@ -171,174 +171,718 @@
   </div>
   </div></div>
 
-  <!--
-    ADD A PROJECT: copy one <article class="project"> block below, paste it at the end of this list,
-    change data-name, and edit the text of the two files (markdown). Each new project becomes a new tab.
-    Optional icon: add data-icon="AI" (1-2 letters or an emoji) or data-icon="img/logo.png" (an image) to the article.
-    Without it, the project gets its initials in a colored square.
-    The projects below are sample content. Replace them with your own.
-  -->
+  <!-- Markdown source files live in /projects; these embedded copies keep previews available when opened directly. -->
   <div id="projects-data" hidden>
+    <article class="project" data-name="HALA" data-folder="hala" data-icon="AI">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="hala-logo.svg" alt="HALA mark" width="150"></p>
 
-    <article class="project" data-name="ledger-api">
-      <script type="text/plain" data-file="readme.md">
-        # ledger-api
-        > Sample project. Replace this with your own.
+# HALA
 
-        Double-entry accounting API with audit trails and idempotent payments.
+> **One conversation layer for customer service, sales, and voice.**
 
-        ## Highlights
-        - REST API built with **FastAPI** and typed with Pydantic
-        - Transactions stored in PostgreSQL with row-level locking
-        - Idempotency keys on every write endpoint
+HALA is a self-hosted, WhatsApp-first platform for configurable AI agents. It brings messaging channels, searchable knowledge, contact memory, and operator tools into one modular system.
 
-        ## Run it
-        ```bash
-        pip install -r requirements.txt
-        uvicorn app.main:app --reload
-        ```
+[Live demo](https://hala-nexus.vercel.app/) · [Technology stack](technologies.md) · [Project links](links.md)
 
-        ## Links
-        - [Source code](https://github.com/your-username/ledger-api)
-      </script>
-      <script type="text/plain" data-file="technologies.md">
-        # Technologies
+---
 
-        ## Language
-        - Python 3.12
+## At a glance
 
-        ## Framework
-        - FastAPI, Pydantic, SQLAlchemy
+| Area | Details |
+| --- | --- |
+| Product | AI customer-service and sales agents |
+| Channels | WhatsApp Cloud API and self-hosted WhatsApp Web |
+| Core | FastAPI, PostgreSQL, and pgvector |
+| Operations | React console for agents, conversations, leads, and handoff |
 
-        ## Data
-        - PostgreSQL, Alembic migrations
+## Built for real conversations
 
-        ## Tooling
-        - pytest, Docker, GitHub Actions
-      </script>
-    </article>
+- Answer questions using FAQ and document search, with long-term contact memory.
+- Let operators configure agents, review conversations, capture leads, and take over chats.
+- Keep channel gateways replaceable while the agent core and operator workflows share one backend.
+- Support live voice calls through the WhatsApp Cloud API integration.
 
-    <article class="project" data-name="support-copilot">
-      <script type="text/plain" data-file="readme.md">
-        # support-copilot
-        > Sample project. Replace this with your own.
+## System map
 
-        AI assistant that answers customer questions from a company knowledge base.
+```text
+WhatsApp channels → channel gateways → FastAPI agent core
+                                           ├─ PostgreSQL + pgvector
+                                           ├─ LLM providers + tools
+                                           └─ React operator console
+```
 
-        ## Highlights
-        - Retrieval-augmented answers using `pgvector` embeddings
-        - Streams responses from an **LLM** over server-sent events
-        - Hands off to a human agent when confidence is low
+## Platform notes
 
-        ## Links
-        - [Source code](https://github.com/your-username/support-copilot)
-      </script>
-      <script type="text/plain" data-file="technologies.md">
-        # Technologies
+The core, channel gateways, admin panel, and optional voice worker run as separate services. This keeps integrations independently deployable and lets teams tune agent behavior and knowledge without coupling them to a single messaging provider.
 
-        ## Language
-        - Python 3.12
+## Explore
 
-        ## AI
-        - LLM APIs, embeddings, prompt templates
+- [Technology stack](technologies.md)
+- [Live demo](https://hala-nexus.vercel.app/)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# HALA · Technology Stack
 
-        ## Backend
-        - FastAPI, PostgreSQL with pgvector, Redis
-      </script>
-    </article>
+## Backend & agents
+- Python 3.13+ · FastAPI · LangChain · LangGraph
+- LiteLLM provider routing and failover
+- PyWa WhatsApp Cloud API gateway
 
-    <article class="project" data-name="task-runner">
-      <script type="text/plain" data-file="readme.md">
-        # task-runner
-        > Sample project. Replace this with your own.
+## Knowledge & data
+- PostgreSQL · pgvector · HNSW
+- Embeddings from Google, OpenAI, or Ollama
+- Local media storage or S3-compatible storage
 
-        Background job service for reports, emails and data imports.
+## Admin & channels
+- React 19 · TypeScript · Vite · shadcn/ui
+- WhatsApp Cloud API · WAHA/GOWS
+- LiveKit Cloud · Gemini Live voice
+- Docker Compose
 
-        ## Highlights
-        - Retries with exponential backoff
-        - Job status endpoint for the frontend
-        - Scheduled jobs through a cron-style config
+## Live demo
+- [Open HALA demo](https://hala-nexus.vercel.app/)
+</script>
+<script type="text/plain" data-file="links.md">
+# HALA · Project Links
 
-        ## Links
-        - [Source code](https://github.com/your-username/task-runner)
-      </script>
-      <script type="text/plain" data-file="technologies.md">
-        # Technologies
+## Live
+- [Project demo](https://hala-nexus.vercel.app/)
 
-        ## Language
-        - Python 3.12
+## Source & documentation
+- The project README does not list a public GitHub repository.
+</script>
+</article>
+    <article class="project" data-name="FALZH" data-folder="falzh" data-icon="FZ">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="Falzh.png" alt="FALZH Arabic and English logo" width="620"></p>
 
-        ## Backend
-        - Django, Celery, Redis
+# FALZH
 
-        ## Data
-        - PostgreSQL
-      </script>
-    </article>
+> **A WhatsApp travel assistant for passengers and drivers.**
 
-    <article class="project" data-name="doc-search">
-      <script type="text/plain" data-file="readme.md">
-        # doc-search
-        > Sample project. Replace this with your own.
+FALZH turns everyday travel requests into searchable trips and driver listings. Passengers can describe where and when they want to go; drivers can publish and manage trips in the same chat interface.
 
-        Semantic search over PDF and Markdown documents.
+**Status:** Work in progress · Main project not yet published
 
-        ## Highlights
-        - Splits documents into chunks and embeds them
-        - Combines keyword and vector search for ranking
-        - Simple `/search?q=` endpoint
+[Technology stack](technologies.md) · [Project links](links.md)
 
-        ## Links
-        - [Source code](https://github.com/your-username/doc-search)
-      </script>
-      <script type="text/plain" data-file="technologies.md">
-        # Technologies
+---
 
-        ## Language
-        - Python 3.12
+## At a glance
 
-        ## Backend
-        - FastAPI, PostgreSQL with pgvector
+| Area | Details |
+| --- | --- |
+| Product | Conversational trip discovery and driver tools |
+| Channel | WhatsApp Cloud API or a separate Baileys bridge |
+| Search | Multilingual embeddings with PostgreSQL and pgvector |
+| Status | Work in progress |
 
-        ## AI
-        - Embedding models, reranking
-      </script>
-    </article>
+## A simple journey
 
-    <article class="project" data-name="auth-service">
-      <script type="text/plain" data-file="readme.md">
-        # auth-service
-        > Sample project. Replace this with your own.
+1. A passenger describes a route and departure time in everyday language.
+2. The assistant searches for matching trips, including flexible route descriptions.
+3. The passenger can continue to contact an interested driver.
+4. Drivers can publish, update, and remove trips, and receive interest notifications.
 
-        Standalone login and token service shared by several apps.
+## System map
 
-        ## Highlights
-        - OAuth2 password and refresh token flows
-        - Role-based permissions
-        - Rate limiting on login attempts
+```text
+WhatsApp → Cloud API or Baileys bridge → FastAPI assistant
+                                               ├─ LLM tool routing
+                                               ├─ Supabase + pgvector search
+                                               └─ trip and driver actions
+```
 
-        ## Links
-        - [Source code](https://github.com/your-username/auth-service)
-      </script>
-      <script type="text/plain" data-file="technologies.md">
-        # Technologies
+## Project notes
 
-        ## Language
-        - Python 3.12
+The assistant can also retrieve travel policies and company information from a small knowledge base. The backend is designed to work with either the official WhatsApp Cloud API or a separate Baileys bridge.
 
-        ## Backend
-        - Django REST framework, JWT
+## Explore
 
-        ## Data
-        - PostgreSQL, Redis
-      </script>
-    </article>
+- [Technology stack](technologies.md)
+- [Related Baileys bridge](https://github.com/codeBOKER/wh_baileys)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# FALZH · Technology Stack
 
+## Backend
+- Python 3.12+ · FastAPI
+- Docker · Docker Compose
+- Ruff · pytest · pytest-asyncio
+
+## AI & search
+- Groq primary LLM · Hugging Face fallback
+- Jina AI `jina-embeddings-v5` multilingual embeddings
+- PostgreSQL · Supabase · pgvector
+
+## Messaging
+- Meta WhatsApp Cloud API
+- Baileys bridge built with Node.js
+
+## Project status
+- Work in progress; the README says the project has not been published yet.
+</script>
+<script type="text/plain" data-file="links.md">
+# FALZH · Project Links
+
+## Related source
+- [WhatsApp Baileys bridge repository](https://github.com/codeBOKER/wh_baileys)
+
+## Availability
+- The FALZH README says the main project is not yet published.
+- No live demo link is listed.
+</script>
+</article>
+    <article class="project" data-name="Salesys" data-folder="salesys" data-icon="SY">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="salesys_img.png" alt="Sales System project illustration" width="720"></p>
+
+# Salesys
+
+> **A clear view of sales, collections, and balances across every shop.**
+
+Salesys is a sales and accounts-receivable workspace for teams serving multiple shops. Representatives manage day-to-day sales while managers and accountants work with permissions enforced in the database.
+
+[Open Salesys](https://nakhlah.pages.dev/signin) · [Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Product | Shop, catalog, invoice, and receivables management |
+| Users | Representatives, managers, accountants, and guests |
+| Data | Supabase Auth and PostgreSQL |
+| Core workflow | Create invoices, record receipts, recalculate balances |
+
+## From sale to settled balance
+
+- Keep a searchable directory of shops and products.
+- Create cash or deferred invoices for each shop.
+- Allocate one receipt across several invoices.
+- Recalculate outstanding balances through transactional database functions.
+- Apply role-based access rules at the data layer.
+
+## System map
+
+```text
+React web app → Supabase Auth → PostgreSQL
+                                ├─ row-level access policies
+                                ├─ invoice and receipt RPCs
+                                └─ guest-login Edge Function
+```
+
+## Engineering focus
+
+Payment allocation and access rules live in PostgreSQL, keeping totals and permissions consistent across the interface.
+
+## Explore
+
+- [Live demo](https://nakhlah.pages.dev/signin)
+- [Technology stack](technologies.md)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# Salesys · Technology Stack
+
+## Frontend
+- React 18.2 · TypeScript 5.2 · React Router DOM 6.20
+- Tailwind CSS 3.3 · Lucide React
+- React Toastify · date-fns
+
+## Backend & data
+- Supabase · PostgreSQL
+- Supabase Auth · Edge Functions (Deno)
+- Row Level Security · transactional PL/pgSQL RPCs
+
+## Build tools
+- Vite 5.4 · PostCSS · Autoprefixer
+
+## Live demo
+- [Open Salesys](https://nakhlah.pages.dev/signin)
+</script>
+<script type="text/plain" data-file="links.md">
+# Salesys · Project Links
+
+## Live
+- [Salesys demo](https://nakhlah.pages.dev/signin)
+- Demo sign-in: `manager@salesys.local` / `manager@salesys.local`
+
+## Source
+- [GitHub repository](https://github.com/codeBOKER/Salesys)
+</script>
+</article>
+    <article class="project" data-name="IZAR" data-folder="izar" data-icon="IZ">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="logo.png" alt="IZAR Arabic menswear brand mark" width="380"></p>
+
+# IZAR · إزار
+
+> **Arabic-first menswear discovery for retail and wholesale.**
+
+IZAR is a product and wholesale showcase for Turkish-Yemeni menswear. Its editorial storefront pairs product discovery with brand stories and direct inquiry channels.
+
+[Visit IZAR](https://izar-clothes.vercel.app/) · [Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Experience | Arabic-first, right-to-left storefront |
+| Catalog | Categories, sizes, colors, and product details |
+| Services | Supabase catalog, reviews, and contact API |
+| Delivery | Responsive React single-page app on Vercel |
+
+## A considered shopping experience
+
+- Browse product categories and explore available sizes and colors.
+- Search a live catalog with debounced queries and paginated results.
+- Swipe through color options and open detailed product pages.
+- Discover sister brands and send wholesale inquiries directly.
+
+## Product direction
+
+The interface brings together right-to-left navigation, mobile-friendly product discovery, and a crimson-and-beige brand identity across phone and desktop screens.
+
+## Explore
+
+- [Live website](https://izar-clothes.vercel.app/)
+- [Technology stack](technologies.md)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# IZAR · Technology Stack
+
+## Frontend
+- React 18.3 · TypeScript 5.5 · Vite 6.4
+- React Router · TanStack React Query
+- Tailwind CSS 3.4 · shadcn/ui · Radix UI · Lucide
+- react-swipeable · Axios
+
+## Backend & services
+- Supabase JS · PostgreSQL catalog
+- Reviews and contact API
+- Vercel deployment with SPA rewrites
+
+## Live demo
+- [Open IZAR](https://izar-clothes.vercel.app/)
+</script>
+<script type="text/plain" data-file="links.md">
+# IZAR · Project Links
+
+## Live
+- [Live website](https://izar-clothes.vercel.app/)
+
+## Source
+- [GitHub repository](https://github.com/codeBOKER/izar)
+
+## Social
+- [Facebook](https://www.facebook.com/profile.php?id=100088882298228&mibextid=LQQJ4d)
+- [Instagram](https://instagram.com/izar0_1?igshid=YWJhMjlhZTc=)
+- [Telegram](https://t.me/izar0_1)
+</script>
+</article>
+    <article class="project" data-name="Electron Store" data-folder="electrone-store" data-icon="ES">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="logo.PNG" alt="Electron Store circuit logo" width="180"></p>
+
+# Electron Store · متجر إلكترون
+
+> **Electronics essentials, kits, and quick WhatsApp checkout.**
+
+Electron Store is an Arabic online shop for electronics parts, Arduino kits, and curated bundles. Shoppers can browse as guests, build a cart, and send the order through WhatsApp.
+
+[Open the store](https://electronyem.pythonanywhere.com/) · [Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Storefront | Arabic-first, right-to-left Django site |
+| Catalog | Electronics, categories, new arrivals, and kits |
+| Cart | Guest checkout with session storage and AJAX updates |
+| Handoff | Pre-filled WhatsApp order message |
+
+## From browse to message
+
+- Explore products, categories, new arrivals, and ready-made kits.
+- Search products and bundles, then adjust cart quantities in place.
+- Send the completed cart as a pre-filled WhatsApp order.
+- Manage products, reviews, and store messages through the Arabic admin area.
+
+## System map
+
+```text
+Arabic storefront → Django views and templates → MySQL catalog
+                           ├─ session-based cart + AJAX updates
+                           ├─ ImgBB product media
+                           └─ WhatsApp order message
+```
+
+## Checkout approach
+
+Customers do not need an account or online payment gateway. The order moves to WhatsApp for follow-up with the store.
+
+## Explore
+
+- [Live store](https://electronyem.pythonanywhere.com/)
+- [Technology stack](technologies.md)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# Electron Store · Technology Stack
+
+## Backend
+- Python 3.8+ · Django 4.2
+- MySQL
+
+## Frontend
+- HTML5 · CSS3 · Vanilla JavaScript
+- Fetch API · jQuery
+- Arabic-first, right-to-left interface
+
+## Integrations
+- ImgBB image upload API
+- WhatsApp `wa.me` checkout links
+- python-dotenv · Pillow · requests
+
+## Live demo
+- [Open Electron Store](https://electronyem.pythonanywhere.com/)
+</script>
+<script type="text/plain" data-file="links.md">
+# Electron Store · Project Links
+
+## Live
+- [Electron Store demo](https://electronyem.pythonanywhere.com/)
+
+## Source
+- [GitHub repository](https://github.com/codeBOKER/Electron-Store)
+
+## Social
+- [Author on GitHub](https://github.com/codeBOKER)
+- [Author on Instagram](https://instagram.com/aab_bokar)
+</script>
+</article>
+    <article class="project" data-name="Pixel Agency" data-folder="pixel" data-icon="PX">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="pixel.png" alt="Pixel Designs Arabic wordmark" width="700"></p>
+
+# Pixel Agency · بكسل
+
+> **Digital design, branding, and web experiences with an Arabic-first point of view.**
+
+Pixel introduces the agency and its services, then guides visitors through dedicated galleries for graphic design, motion, conferences, and web projects. The site is a responsive static experience with no build step.
+
+[Visit the agency](https://pixel23.xyz/) · [Live demo](https://pixel-site.vercel.app/) · [Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Experience | Arabic-first, right-to-left responsive site |
+| Work | Graphic design, motion, conferences, and web |
+| Interactions | Service cards, galleries, counters, and video modal |
+| Contact | Asynchronous Formspree inquiry form |
+
+## A portfolio built to explore
+
+- Introduce agency services through expandable service cards.
+- Organize work into dedicated portfolio pages and galleries.
+- Add animated headlines, partner marks, and project counters.
+- Collect inquiries through an asynchronous contact form.
+
+## System map
+
+```text
+HTML pages → shared CSS design system → vanilla JavaScript interactions
+                                       ├─ galleries and video modal
+                                       ├─ partner and metrics animations
+                                       └─ Formspree contact submission
+```
+
+## Experience notes
+
+The site uses Arabic-first layouts and adapts its navigation, galleries, and motion effects for mobile and desktop screens.
+
+## Explore
+
+- [Agency website](https://pixel23.xyz/)
+- [Live demo](https://pixel-site.vercel.app/)
+- [Technology stack](technologies.md)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# Pixel Agency · Technology Stack
+
+## Web
+- HTML5 · CSS3 · Vanilla JavaScript
+- Responsive Arabic-first, RTL layouts
+- Custom CSS design system, animations, and page styles
+
+## Integrations
+- Formspree contact form
+- Vimeo video embeds
+- Schema.org structured data
+
+## Hosting & delivery
+- Vercel website
+- Apache `.htaccess` redirects, caching, and compression
+- Sitemap and robots.txt
+
+## Live demo
+- [Open Pixel Agency](https://pixel-site.vercel.app/)
+</script>
+<script type="text/plain" data-file="links.md">
+# Pixel Agency · Project Links
+
+## Live
+- [Demo listed in technologies](https://pixel-site.vercel.app/)
+- [Agency website listed in the README](https://pixel23.xyz/)
+
+## Source
+- [GitHub repository](https://github.com/codeBOKER/pixel)
+
+## Social & contact
+- [WhatsApp](https://wa.me/967774769410)
+- [Instagram](https://www.instagram.com/pixelagency23/)
+- [X / Twitter](https://x.com/pixelagency23?t=peANAf6Tm53NtmaaETljlA&s=09)
+</script>
+</article>
+    <article class="project" data-name="Customer Service" data-folder="customer-service" data-icon="CS">
+<script type="text/plain" data-file="README.md">
+<p align="center"><img src="customer_service.png" alt="Hadhramout Bank Customer Service Assistant illustration" width="720"></p>
+
+# Hadhramout Bank Customer Service Assistant
+
+> **Banking answers and guided transfers, delivered through chat.**
+
+This conversational assistant helps customers find clear answers to support questions and move through transfer steps. Isolated test-account flows let teams exercise conversations without changing real balances.
+
+[Open the Telegram assistant](https://t.me/@M_ItAiBot) · [Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Channel | Telegram webhook and bot |
+| Assistant | FastAPI with AI responses and banking tools |
+| Knowledge | Pinecone search over banking information |
+| Data | Supabase operations and isolated test accounts |
+
+## Support flows
+
+- Answer common banking questions with a searchable knowledge base.
+- Guide customers through transfer preparation, confirmation, or cancellation.
+- Keep recent conversation context and record activity for review.
+- Provide controlled test accounts for validating transfer conversations.
+
+## System map
+
+```text
+Telegram webhook → FastAPI assistant → AI response and banking tools
+                                          ├─ Pinecone knowledge search
+                                          ├─ Supabase data operations
+                                          └─ transfer service + test accounts
+```
+
+## Transfer safeguards
+
+Transfers use explicit preparation and confirmation steps. Tool calls are bound to the current Telegram user, rather than an identity supplied by the model.
+
+## Explore
+
+- [Telegram assistant](https://t.me/@M_ItAiBot)
+- [Technology stack](technologies.md)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# Customer Service Assistant · Technology Stack
+
+## Backend
+- Python 3.8+ · FastAPI · Uvicorn
+- Docker
+
+## AI & retrieval
+- Hugging Face Inference API · Dolphin-Mistral model endpoint
+- Pinecone vector search
+- Banking knowledge retrieval and tool calling
+
+## Data & messaging
+- Supabase
+- Telegram Bot API · webhook integration
+
+## Live demo
+- [Open the Telegram assistant](https://t.me/@M_ItAiBot)
+</script>
+<script type="text/plain" data-file="links.md">
+# Customer Service Assistant · Project Links
+
+## Live
+- [Telegram demo bot](https://t.me/@M_ItAiBot)
+
+## Source
+- The README uses a repository URL placeholder and does not list a public GitHub repository.
+</script>
+</article>
+    <article class="project" data-name="Chitkara Grocery" data-folder="web-grocery" data-icon="CG">
+<script type="text/plain" data-file="README.md">
+# Chitkara Grocery Store
+
+> **A Django storefront for everyday grocery discovery and catalog management.**
+
+This collaborative project pairs a Django backend with a separately credited frontend. Shoppers can browse categories, search products, create an account, and share feedback about the site.
+
+[Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Storefront | Django templates and views |
+| Catalog | Products, categories, and brands |
+| Accounts | Registration, login, and logout |
+| Data | SQLite with Django Admin |
+
+## Shopper features
+
+- Browse grocery products by category.
+- Search the catalog and view matching products.
+- Create an account, sign in, and sign out.
+- Submit or update a site rating while signed in.
+- Manage products, categories, and brands through Django Admin.
+
+## System map
+
+```text
+Browser → Django templates and views → SQLite catalog
+                 ├─ product and category pages
+                 ├─ account registration and login
+                 └─ authenticated feedback and ratings
+```
+
+## Project credits
+
+This repository contains the backend. The frontend is credited to [niharika1102/Chitkara-Grocery-Store](https://github.com/niharika1102/Chitkara-Grocery-Store).
+
+## Explore
+
+- [Technology stack](technologies.md)
+- [Related frontend project](https://github.com/niharika1102/Chitkara-Grocery-Store)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# Chitkara Grocery Store · Technology Stack
+
+## Backend
+- Python · Django
+- SQLite
+- Django built-in authentication and admin
+
+## Frontend
+- HTML · CSS · JavaScript
+- Django templates · static assets
+
+## Live demo
+- No public demo link is listed in the README.
+</script>
+<script type="text/plain" data-file="links.md">
+# Chitkara Grocery Store · Project Links
+
+## Related source
+- [Frontend project credited in the README](https://github.com/niharika1102/Chitkara-Grocery-Store)
+
+## Availability
+- The README does not provide a public repository URL for this backend project.
+- No live demo link is listed.
+</script>
+</article>
+    <article class="project" data-name="Tourism Blog" data-folder="tourism-blog" data-icon="TB">
+<script type="text/plain" data-file="README.md">
+# Tourism Blogger
+
+> **A responsive home for travel stories, destination guides, and reader conversations.**
+
+Tourism Blogger brings travel stories and supporting pages together in a layout for phones, tablets, and desktop screens. The collaborative project credits pruthvi7384 with the frontend and codeBOKER with the backend.
+
+[Visit Tourism Blogger](https://tourismblogger.netlify.app/) · [Technology stack](technologies.md) · [Project links](links.md)
+
+---
+
+## At a glance
+
+| Area | Details |
+| --- | --- |
+| Experience | Responsive travel blog |
+| Pages | Home, about, testimonials, contact, and blog details |
+| Conversations | Comments and replies on blog posts |
+| Backend | Django |
+
+## What readers can explore
+
+- Find travel stories and recent posts from the home page.
+- Learn about the project through its about and testimonial pages.
+- Read individual blog posts and join the discussion with comments and replies.
+- Browse a layout designed for mobile, tablet, and desktop.
+
+## System map
+
+```text
+Visitor → responsive HTML/CSS/JavaScript pages → Django backend
+                                                   └─ blog and page content
+```
+
+## Project credits
+
+The original project credits **pruthvi7384** for the frontend and **codeBOKER** for the backend.
+
+## Explore
+
+- [Live site](https://tourismblogger.netlify.app/)
+- [Technology stack](technologies.md)
+- [Project links](links.md)
+</script>
+<script type="text/plain" data-file="technologies.md">
+# Tourism Blogger · Technology Stack
+
+## Frontend
+- HTML · CSS · JavaScript
+- Responsive layouts for mobile, tablet, and desktop
+
+## Backend
+- Python · Django 3.0.5
+
+## Live demo
+- [Open Tourism Blogger](https://tourismblogger.netlify.app/)
+</script>
+<script type="text/plain" data-file="links.md">
+# Tourism Blogger · Project Links
+
+## Live
+- [Tourism Blogger demo](https://tourismblogger.netlify.app/)
+
+## Source
+- [GitHub repository](https://github.com/codeBOKER/tourism-blog)
+</script>
+</article>
   </div>
 </section>
 
 <section id="interests" class="wrap interests" aria-labelledby="int-title">
-  <h2 class="sec-title" id="int-title"><span class="ps">$</span>cat ~/interests.md</h2>
+  <h2 class="sec-title" id="int-title"><span class="ps">$</span>ls ./interests</h2>
   <!-- Edit the text of any card below. Illustrations are inline SVG, so they stay sharp and contain no people. -->
   <div class="bento">
     <div class="bc bc-hero" tabindex="0">

@@ -19,8 +19,11 @@
     var data = document.getElementById("projects-data");
     if (!data) return;
 
-    var FILES = ["readme.md", "technologies.md"];
+    var FILES = ["readme.md", "technologies.md", "links.md"];
+    function fileLabel(file) { return file === "readme.md" ? "README.md" : file; }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var activeScript = document.currentScript;
+    var projectsBase = new URL("projects/", activeScript ? activeScript.src : document.baseURI);
 
     function dedent(t) {
       t = t.replace(/^\s*\n/, "").replace(/\s+$/, "");
@@ -34,12 +37,41 @@
 
     var projects = [].map.call(data.querySelectorAll(".project"), function (a) {
       var files = {};
-      [].forEach.call(a.querySelectorAll("script[data-file]"), function (s) {
-        files[s.getAttribute("data-file")] = dedent(s.textContent);
+      [].forEach.call(a.querySelectorAll("script[data-file]"), function (script) {
+        var file = (script.getAttribute("data-file") || "").toLowerCase();
+        files[file] = dedent(script.textContent);
       });
-      return { name: a.getAttribute("data-name") || "project", icon: a.getAttribute("data-icon") || "", files: files };
+      return {
+        name: a.getAttribute("data-name") || "project",
+        folder: a.getAttribute("data-folder") || a.getAttribute("data-name") || "project",
+        icon: a.getAttribute("data-icon") || "",
+        files: files
+      };
     });
     if (!projects.length) return;
+    function fetchProjectFile(p, file) {
+      var names = file === "readme.md" ? ["README.md", "readme.md"] : [file];
+      function attempt(index) {
+        var path = new URL(encodeURIComponent(p.folder) + "/" + encodeURIComponent(names[index]), projectsBase).toString();
+        return fetch(path).then(function (response) {
+          if (!response.ok) throw new Error("Could not load " + names[index]);
+          return response.text();
+        }).catch(function (error) {
+          if (index + 1 < names.length) return attempt(index + 1);
+          throw error;
+        });
+      }
+      return attempt(0);
+    }
+    Promise.all(projects.map(function (p) {
+      return Promise.all(FILES.map(function (file) {
+        return fetchProjectFile(p, file)
+          .then(function (text) { p.files[file] = text; })
+          .catch(function () {
+            if (!p.files[file]) p.files[file] = "# " + p.name + "\n\nCould not load projects/" + p.folder + "/" + file;
+          });
+      }));
+    })).then(function () { update(false); });
 
     var tabsEl = document.getElementById("p-tabs");
     var prev = document.getElementById("p-prev");
@@ -54,7 +86,7 @@
     var posEl = document.getElementById("st-pos");
     var state = { p: 0, f: FILES[0], v: "preview" };
 
-    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;"); }
 
     function inline(s) {
       s = esc(s);
@@ -122,16 +154,64 @@
       return el;
     }
 
+    function destination(url) {
+      if (/^(https?:|mailto:|tel:|#)/i.test(url)) return url;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return "";
+      return "projects/" + encodeURIComponent(projects[state.p].folder) + "/" + url.replace(/^\.\//, "");
+    }
+
     function mdInline(s) {
+      var images = [];
+      s = s.replace(/!\[([^\]]*)\]\(([^\s)]+)(?:\s+\"([^\"]*)\")?\)/g, function (_, alt, src, title) {
+        var href = destination(src);
+        if (!href) return alt;
+        var image = '<img class="md-image" loading="lazy" src="' + esc(href) + '" alt="' + esc(alt) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>';
+        var token = "\u0000IMG" + images.length + "\u0000";
+        images.push(image);
+        return token;
+      });
       s = esc(s);
+      s = s.replace(/\[([^\]]+)\]\(([^\s)"'<>`]+)\)/g, function (_, label, rawUrl) {
+        var href = destination(rawUrl.replace(/&amp;/g, "&"));
+        if (!href) return label;
+        var external = /^(https?:|mailto:|tel:)/i.test(href);
+        return '<a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
+      });
       s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)"'<>`]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-      return s;
+      return s.replace(/\u0000IMG(\d+)\u0000/g, function (_, index) { return images[Number(index)] || ""; });
+    }
+
+    function normalizeMarkdown(text) {
+      return text
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/<div\b[^>]*>/gi, "").replace(/<\/div\s*>/gi, "\n")
+        .replace(/<p\b[^>]*>/gi, "").replace(/<\/p\s*>/gi, "\n\n")
+        .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi, function (_, level, heading) {
+          return "\n" + new Array(Number(level) + 1).join("#") + " " + heading.replace(/<[^>]*>/g, "").trim() + "\n";
+        })
+        .replace(/<a\b[^>]*href\s*=\s*([\"'])(.*?)\1[^>]*>([\s\S]*?)<\/a\s*>/gi, function (_, quote, href, label) {
+          return "[" + label.replace(/<[^>]*>/g, "").trim() + "](" + href + ")";
+        })
+        .replace(/<strong\b[^>]*>([\s\S]*?)<\/strong\s*>/gi, "**$1**")
+        .replace(/<em\b[^>]*>([\s\S]*?)<\/em\s*>/gi, "*$1*")
+        .replace(/<code\b[^>]*>([\s\S]*?)<\/code\s*>/gi, "`$1`")
+        .replace(/<img\b[^>]*>/gi, function (tag) {
+          function attr(name) {
+            var match = new RegExp(name + "\\s*=\\s*([\\\"'])(.*?)\\1", "i").exec(tag);
+            return match ? match[2] : "";
+          }
+          var src = attr("src"), alt = attr("alt");
+          return src ? "![" + alt.replace(/\]/g, "\\]") + "](" + src + ")" : "";
+        })
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<hr\s*\/?>/gi, "\n---\n")
+        .replace(/<\/?(?:span|center)\b[^>]*>/gi, "")
+        .replace(/\n{3,}/g, "\n\n");
     }
 
     function renderMd(text) {
-      var lines = text.split("\n"), out = "", i = 0, m;
+      var lines = normalizeMarkdown(text).split("\n"), out = "", i = 0, m;
       var ul = /^\s*[-*]\s+/, ol = /^\s*\d+\.\s+/, fenceRe = /^\s*```/;
       while (i < lines.length) {
         var l = lines[i];
@@ -142,6 +222,17 @@
           out += "<pre><code>" + esc(buf.join("\n")) + "</code></pre>";
         } else if ((m = /^(#{1,6})\s+(.*)$/.exec(l))) {
           out += "<h" + m[1].length + ">" + mdInline(m[2]) + "</h" + m[1].length + ">"; i++;
+        } else if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
+          function cells(row) { return row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (cell) { return cell.trim(); }); }
+          var headers = cells(l); i += 2;
+          out += '<div class="table-wrap"><table><thead><tr>' + headers.map(function (cell) { return "<th>" + mdInline(cell) + "</th>"; }).join("") + "</tr></thead><tbody>";
+          while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) {
+            out += "<tr>" + cells(lines[i]).map(function (cell) { return "<td>" + mdInline(cell) + "</td>"; }).join("") + "</tr>";
+            i++;
+          }
+          out += "</tbody></table></div>";
+        } else if (/^\s*---+\s*$/.test(l)) {
+          out += "<hr>"; i++;
         } else if (ul.test(l)) {
           out += "<ul>";
           while (i < lines.length && ul.test(lines[i])) { out += "<li>" + mdInline(lines[i].replace(ul, "")) + "</li>"; i++; }
@@ -196,14 +287,14 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "sfile";
       var ic = document.createElement("span"); ic.className = "ic"; ic.setAttribute("aria-hidden", "true");
-      var nm = document.createElement("span"); nm.textContent = f;
+      var nm = document.createElement("span"); nm.textContent = fileLabel(f);
       b.appendChild(ic); b.appendChild(nm);
       b.addEventListener("click", function () { state.f = f; update(false); });
       filesEl.appendChild(b);
       return b;
     });
     var etabs = FILES.map(function (f) {
-      var b = button("etab", f, function () { state.f = f; update(false); });
+      var b = button("etab", fileLabel(f), function () { state.f = f; update(false); });
       b.setAttribute("role", "tab");
       etabsEl.appendChild(b);
       return b;
@@ -240,11 +331,15 @@
       vPrev.setAttribute("aria-pressed", state.v === "preview" ? "true" : "false");
       vSrc.setAttribute("aria-pressed", state.v === "source" ? "true" : "false");
       rootEl.textContent = p.name;
-      rootPathEl.textContent = "~/projects/" + p.name;
+      rootPathEl.textContent = "~/projects/" + p.folder;
       fillIcon(rootIconEl, p);
-      pathEl.textContent = p.name + " › " + state.f;
+      pathEl.textContent = p.name + " › " + fileLabel(state.f);
       var src = p.files[state.f] || "";
       codeEl.className = state.v === "preview" ? "code preview" : "code";
+      codeEl.setAttribute("data-file", fileLabel(state.f));
+      if (state.v === "preview" && state.f === "readme.md") codeEl.classList.add("project-sheet");
+      if (state.v === "preview" && state.f === "technologies.md") codeEl.classList.add("tech-sheet");
+      if (state.v === "preview" && state.f === "links.md") codeEl.classList.add("links-sheet");
       if (state.v === "preview") renderMd(src); else renderCode(src);
       posEl.textContent = "1:1    LF    UTF-8    4 spaces";
       codeEl.scrollTop = 0;
