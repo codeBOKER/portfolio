@@ -701,6 +701,11 @@
   .foot .wrap { width: 100%; padding-block: 3rem; }
   .foot .tree-grid { gap: 2rem 2.5rem; }
   .foot .branch { font-size: clamp(0.88rem, 1.3vw, 1.05rem); }
+  @media (max-width: 600px) {
+    .foot .wrap { padding-block: 1.5rem; }
+    .foot .tree-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .foot .branch { font-size: 0.72rem; line-height: 1.5; }
+  }
 
   /* Contact icons: stamp-like tiles that open WhatsApp, GitHub, Gmail, Instagram and the phone. */
   .ct-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; max-width: 26rem; margin-top: 1.5rem; }
